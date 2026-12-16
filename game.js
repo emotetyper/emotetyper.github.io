@@ -221,8 +221,8 @@ const AU={mv:1,c:null,on:true,step:0,next:0,gc:0};
 try{AU.on=localStorage.getItem('whirlaxe-mute')!='1';const v=parseFloat(localStorage.getItem('whirlaxe-mv'));if(v>=0&&v<=1)AU.mv=v}catch(e){}
 let DG=null;
 function auInit(){if(AU.c){if(AU.c.state=='suspended')AU.c.resume();return}
- try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=AU.c=new C();AU.m=c.createGain();AU.m.gain.value=AU.on?1:0;AU.m.connect(c.destination);
-  AU.mg=c.createGain();AU.mg.gain.value=.5*AU.mv;AU.mg.connect(AU.m);AU.sg=c.createGain();AU.sg.gain.value=.9;AU.sg.connect(AU.m);
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=AU.c=new C();AU.m=c.createGain();AU.m.gain.value=AU.on?1:0;const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.knee.value=12;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.18;AU.m.connect(cp);cp.connect(c.destination);
+  AU.mg=c.createGain();AU.mg.gain.value=.42*AU.mv;AU.mg.connect(AU.m);AU.sg=c.createGain();AU.sg.gain.value=.9;AU.sg.connect(AU.m);
   const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=nb;AU.next=c.currentTime+.1;setInterval(musTick,40)}catch(e){}}
 function tone(f,dur,type,vol,o){const c=AU.c;if(!c||!AU.on)return;o=o||{};const t0=c.currentTime+(o.at||0),os=c.createOscillator(),gn=c.createGain();
  os.type=type||'square';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(Math.max(20,o.to),t0+dur);
@@ -254,25 +254,40 @@ const SFX={
  dgclear(){arp([523,659,784,1047,1319],'square',.1,.07)},over(){arp([440,330,262,196],'triangle',.25,.22,.5)},shrine(){arp([660,880,1100,1320],'sine',.14,.08,.4)}};
 const SXT={},SXG={hit:.045,gem:.05,die:.04,hurt:.1,blip:.2};
 function sfx(n,v){const c=AU.c;if(!c||!AU.on)return;const now=c.currentTime;if(SXT[n]&&now-SXT[n]<(SXG[n]||.02))return;SXT[n]=now;SFX[n]&&SFX[n](v)}
-const SCL=[0,2,3,5,7,8,10],PROG=[[0,5,3,6],[0,3,5,4],[0,6,5,4],[0,2,5,3]];
+const SCL=[0,2,3,5,7,8,10],SCP=[0,1,3,5,7,8,10],PROG=[[0,5,3,6],[0,3,5,4],[0,6,5,4],[0,2,5,3]];
+/* heroic lead phrase, 4 bars: [step in bar, scale degree offset, length in steps] */
+const LEAD=[[[0,4,3],[3,2,1],[4,0,2],[6,2,2],[8,4,4],[12,5,2],[14,4,2]],
+ [[0,7,3],[3,5,1],[4,4,2],[6,5,2],[8,2,4],[12,4,2],[14,2,2]],
+ [[0,4,3],[3,2,1],[4,0,2],[6,2,2],[8,4,3],[11,5,1],[12,7,4]],
+ [[0,9,2],[2,7,2],[4,5,2],[6,4,2],[8,5,2],[10,4,2],[12,2,4]]];
 function musStep(k,at,m,boss,dg,sd){
- const key=(m*5)%12,deg=PROG[dg?1:m%4][k>>4],note=(i,o)=>55*Math.pow(2,(key+SCL[((i%7)+7)%7]+12*(Math.floor(i/7)+o))/12),
-  mt=(f,d,ty,v)=>tone(f,d,ty,v,{at:at,bus:AU.mg});
- if(k%2==0)mt(note(deg,1),sd*1.8,'triangle',k%8==0?.34:.24);
- if(boss||dg||k%4==0)mt(note(deg+[0,2,4,7,4,2,5,2][k%8],3),sd*1.5,dg?'sawtooth':'square',boss?.075:.055);
- if(k%16==0)for(const i of[0,2,4])mt(note(deg+i,2),sd*15,'sine',.07);
- if(k%8==0||(boss&&k%8==6))tone(150,.14,'sine',.55,{to:45,at:at,bus:AU.mg});
- if(k%8==4)noise(.12,.2,1800,{at:at,bus:AU.mg});
- if(k%2==1)noise(.03,dg?.09:.06,7000,{type:'highpass',at:at,bus:AU.mg})}
+ const b=k>>4,q=k&15,hard=boss||dg,SC=hard?SCP:SCL,key=(m*5)%12,deg=PROG[dg?1:m%4][b],
+  note=(i,o)=>55*Math.pow(2,(key+SC[((i%7)+7)%7]+12*(Math.floor(i/7)+o))/12),
+  mt=(f,d,ty,v)=>tone(f,d,ty,v,{at:at,bus:AU.mg}),mn=(d,v,fq,o)=>noise(d,v,fq,Object.assign({at:at,bus:AU.mg},o||{}));
+ /* war drums */
+ if(q%4==0||(hard&&q==10)||(boss&&q==14)){tone(165,.17,'sine',q==0?.7:.58,{to:42,at:at,bus:AU.mg});mn(.02,.12,3000)}
+ if(q==4||q==12){mn(.15,.28,2300);mt(200,.1,'triangle',.2)}
+ if(b==3&&q>=12&&!boss){const f=[210,170,135,105][q-12];tone(f,.2,'sine',.45,{to:f*.5,at:at,bus:AU.mg})}
+ if(boss&&b==3&&q>=12){mn(.12,.14+(q-12)*.06,2400)}
+ if(q%2==1||boss)mn(.03,q%4==2?.1:.06,7000,{type:'highpass'});
+ if(q%4==2)mn(.09,.07,8500,{type:'highpass'});
+ if(q==0&&b==0)mn(1.1,.16,5500,{type:'highpass'});
+ /* galloping bass */
+ const g=q%4;if(g==0||g==2||g==3){mt(note(deg,0),sd*1.7,'sawtooth',g==0?.2:.15);mt(note(deg,1),sd*1.6,'triangle',g==0?.17:.13)}
+ /* power chord stabs */
+ if(q==0||q==6||q==10||(boss&&q==3)){const L=q==0?sd*6:sd*2,v=q==0?.07:.05;mt(note(deg,1),L,'sawtooth',v);mt(note(deg+4,1),L,'sawtooth',v*.9);mt(note(deg,2),L,'square',v*.5)}
+ /* heroic lead, doubled and slightly detuned */
+ for(const n of LEAD[b])if(n[0]==q){const f=note(deg+n[1],2),d=sd*n[2]*.95;mt(f,d,'square',boss?.075:.06);mt(f*1.006,d,'sawtooth',.035)}
+ if(q==0)mt(note(deg,2),sd*15,'sine',.05)}
 function musTick(){const c=AU.c;if(!c||!AU.on||c.state!='running')return;
- const boss=state=='play'&&E.some(e=>e.boss),dg=!!DG,m=dg?7:(MAP?MAP.m:0),bpm=(dg?136:100+(m%6)*5)+(boss?24:0),sd=60/bpm/4;
- AU.mg.gain.setTargetAtTime(state=='play'?.5:.2,c.currentTime,.3);
+ const boss=state=='play'&&E.some(e=>e.boss),dg=!!DG,m=dg?7:(MAP?MAP.m:0),bpm=(dg?148:122+(m%6)*4)+(boss?18:0),sd=60/bpm/4;
+ AU.mg.gain.setTargetAtTime((state=='play'?.42:.18)*AU.mv,c.currentTime,.3);
  if(AU.next<c.currentTime-.3)AU.next=c.currentTime;
  while(AU.next<c.currentTime+.25){musStep(AU.step%64,AU.next-c.currentTime,m,boss,dg,sd);AU.step++;AU.next+=sd}}
 function sndLabel(){sndEl.textContent=AU.on?'SND ON':'SND OFF'}
 const musEl=document.getElementById('mus'),MV=[1,.7,.4,.15,0];
 function musLabel(){musEl.textContent='MUSIC '+Math.round(AU.mv*100)}
-musEl.onclick=e=>{e.target.blur();auInit();let i=MV.findIndex(v=>Math.abs(v-AU.mv)<.01);AU.mv=MV[(i+1)%MV.length];try{localStorage.setItem('whirlaxe-mv',String(AU.mv))}catch(_){}if(AU.mg)AU.mg.gain.value=.5*AU.mv;musLabel();sfx('pick','frost')};musLabel();
+musEl.onclick=e=>{e.target.blur();auInit();let i=MV.findIndex(v=>Math.abs(v-AU.mv)<.01);AU.mv=MV[(i+1)%MV.length];try{localStorage.setItem('whirlaxe-mv',String(AU.mv))}catch(_){}if(AU.mg)AU.mg.gain.value=.42*AU.mv;musLabel();sfx('pick','frost')};musLabel();
 sndEl.onclick=e=>{e.target.blur();auInit();AU.on=!AU.on;try{localStorage.setItem('whirlaxe-mute',AU.on?'0':'1')}catch(_){}if(AU.m)AU.m.gain.value=AU.on?1:0;sndLabel();sfx('pick','frost')};sndLabel();
 addEventListener('pointerdown',auInit,true);addEventListener('keydown',auInit,true);addEventListener('touchend',auInit,true);
 document.addEventListener('visibilitychange',()=>{if(!AU.c)return;if(document.hidden)AU.c.suspend();else if(AU.on)AU.c.resume()});
