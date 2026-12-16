@@ -20,3 +20,5 @@ button.evo small{color:#ffe9a0}
 #dash{position:absolute;right:18px;bottom:22px;width:88px;height:88px;min-height:0;padding:0;font-size:.7rem;--p:1;color:#fff;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000;touch-action:none;background:linear-gradient(to top,#c8901f calc(var(--p)*100%),#20312b 0)}
 #dash.cool{color:var(--mute)}
 @media (pointer:fine){#dash{display:none}}
+
+[hidden]{display:none!important}
