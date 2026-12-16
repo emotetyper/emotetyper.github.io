@@ -1,7 +1,7 @@
 
 const cv=document.getElementById('c'),ov=document.getElementById('ov');
 let g=cv.getContext('2d');
-const PIX=2,TAU=Math.PI*2,MAXW=1000,rnd=(a,b)=>a+Math.random()*(b-a),snap=v=>Math.round(v/PIX)*PIX;
+const PIX=2,TAU=Math.PI*2,MAXW=100,rnd=(a,b)=>a+Math.random()*(b-a),snap=v=>Math.round(v/PIX)*PIX;
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const h2=(i,j)=>{let h=Math.imul(i|0,374761393)+Math.imul(j|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -135,16 +135,39 @@ function genBoss(n){const R=mul(n*7919+13),pick=a=>a[Math.floor(R()*a.length)],r
  for(let y=0;y<GH;y++)for(let X=0;X<GW;X++){const k=c2[y][X];if(k){x.fillStyle=C[k];x.fillRect(X+2,y+2,1,1)}}
  return{spr:polish(c,[10,6,16],false),acc:C.A,col:C.B}}
 const MECH=['ring','spiral','aim','charge','summon','blink','slam','pools','homing','shield','laser','orbit','pull','trail'];
-const MN={ring:'Fire ring',spiral:'Spiral storm',aim:'Shotgun',charge:'Charge',summon:'Summons',blink:'Blink',slam:'Slam',pools:'Fire pools',homing:'Seekers',shield:'Shield',laser:'Laser',orbit:'Orbiters',pull:'Gravity',trail:'Poison trail'};
+const MN={rain:'Meteor rain',wall:'Bullet wall',freeze:'Frost nova',dark:'Lights out',quake:'Shockwaves',curse:'Reversed controls',fury:'Fury',ring:'Fire ring',spiral:'Spiral storm',aim:'Shotgun',charge:'Charge',summon:'Summons',blink:'Blink',slam:'Slam',pools:'Fire pools',homing:'Seekers',shield:'Shield',laser:'Laser',orbit:'Orbiters',pull:'Gravity',trail:'Poison trail'};
 const BD={};
-function bossDef(n){if(BD[n])return BD[n];const R=mul(n*104729+3),first=MECH[(n-1)%MECH.length],cnt=n==100?5:n<=2?1:n<=8?2:n<=30?3:4,rest=MECH.filter(k=>k!=first).sort(()=>R()-.5);
- const S1=['Gor','Zul','Mal','Vex','Kra','Nyx','Bal','Ur','Sha','Dra','Mor','Xar','Ith','Gal','Oz','Thar','Vor','Lum','Ash','Cor'],S2=['ra','go','th','mo','ze','ki','lu','na','bo','ve'],S3=['th','gor','mon','zul','rax','dus','kar','noth','gath','os'],EP=['the Hollow','the Burning','Bonegrinder','the Unblinking','Doomwing','Soulmaw','the Pale','Ironhorn','Ashbringer','the Writhing','Gloomfang','the Starving','Hellbloom','the Cracked','Skullcrown','the Endless'];
- const a=genBoss(n);return BD[n]={n,name:n==100?'The Abyss King':S1[n%20]+S2[(n*3)%10]+S3[(n*7)%10]+' '+EP[(n*5+3)%16],mech:[first,...rest.slice(0,cnt-1)],keep:['spiral','aim','homing','laser','ring'].includes(first)&&R()<.7,spd:.9+R()*.3,cds:1-Math.min(.45,n*.005),spr:a.spr,acc:a.acc,col:a.col}}
+function devilSpr(){return pxArt(46,54,pl({r:['#c4261e','#ec5a3c','#7a1010'],wing:['#4a0d1c','#6b1630','#2a0610'],G:['#ffbf3f','#ffe27a','#b07a1a'],iron:['#9aa7b3','#cfd8dc','#66737f'],E:['#ffe14a'],hoof:['#2a1418','#4a2a30','#140808'],gt:['#5a1010']}),A=>{
+ A.poly([[21,22],[7,8],[1,6],[3,20],[1,30],[7,34],[10,42],[15,36],[19,40]],'wing',1);A.line(21,22,3,8,'hoof',1,1);A.line(19,28,4,22,'hoof',1,1);A.line(18,34,8,34,'hoof',1,1);
+ A.rect(14,42,7,8,'r',1);A.rect(13,50,8,3,'hoof',1);A.pt(14,50,'hoof',1);
+ A.ell(23,34,10,11,'r',1);A.ell(23,36,6,7,'r',1);A.rect(19,30,2,1,'hoof',1);A.rect(19,34,3,1,'hoof',1);A.rect(20,38,3,1,'hoof',1);
+ A.ell(11,31,5,8,'r',1);A.ell(9,40,4,5,'r',1);A.rect(6,43,4,4,'r',1);
+ A.ell(23,15,9,8,'r',1);A.ell(23,24,7,3,'r',1);
+ A.poly([[15,9],[12,3],[9,-1],[8,3],[10,8]],'bone',1);A.line(15,9,10,4,'bone',1,2);A.line(10,4,8,1,'bone',1,1);A.pt(8,1,'bone',1);
+ A.rect(16,4,2,3,'G',1);A.rect(19,2,2,5,'G',1);A.rect(22,1,2,6,'G',0);A.rect(23,1,0,0,'G');A.rect(16,7,14,2,'G');
+ A.rect(15,13,4,2,'E',1);A.pt(17,14,'K',1);A.rect(14,11,6,1,'hoof',1);
+ A.rect(18,20,10,2,'K');A.pt(19,20,'W');A.pt(22,20,'W');A.pt(25,20,'W');A.pt(27,20,'W');A.poly([[20,22],[26,22],[23,28]],'gt');
+ A.line(39,16,39,52,'iron',0,2);A.line(35,16,35,9,'iron',0,2);A.line(43,16,43,9,'iron',0,2);A.line(39,15,39,6,'iron',0,2);A.rect(35,14,10,2,'iron');A.pt(40,5,'iron');
+ A.ell(37,34,4,4,'r',0)}
+ ,'20,5,5')}
+const BOSSES=[
+ {name:'Grimlok, Crypt Warden',mech:['charge','slam'],spd:1.05},
+ {name:'Vexara, Cinder Matron',mech:['spiral','pools','rain'],spd:.95,keep:1},
+ {name:'Frostmaw the Unblinking',mech:['freeze','laser','orbit'],spd:.9,keep:1},
+ {name:'Sandrax, Bone Queen',mech:['summon','wall','shield'],spd:.9},
+ {name:'Moldreth the Bloated',mech:['pull','trail','homing'],spd:.8},
+ {name:'Nyxor, Shadow Knight',mech:['blink','aim','dark'],spd:1.1},
+ {name:'Pyrrhax the Molten',mech:['ring','quake','slam','charge'],spd:.95},
+ {name:'Zhul-Ar, Void Prophet',mech:['curse','homing','pull','blink'],spd:.9,keep:1},
+ {name:'Mordrake, the Hollow Stag',mech:['fury','charge','summon','aim'],spd:1},
+ {name:'THE DEVIL',mech:['aim','ring','pools','summon'],spd:.95,keep:1,dev:1}];
+function bossDef(n){n=Math.max(1,Math.min(10,n));if(BD[n])return BD[n];const B=BOSSES[n-1],dv=!!B.dev,a=dv?{spr:devilSpr(),acc:'#ff3a1a',col:'#c4261e'}:genBoss(n);
+ return BD[n]={n,name:B.name,mech:B.mech.slice(),keep:!!B.keep,spd:B.spd,cds:1-.03*n,spr:a.spr,acc:a.acc,col:a.col,dev:dv}}
 // ---------- maps ----------
-const BIOMES=[{n:'Mossy Crypt',h:130,s:22,l:20,ah:100,haz:''},{n:'Hellstone Caverns',h:5,s:45,l:17,ah:15,haz:'lava'},{n:'Frozen Abyss',h:200,s:40,l:24,ah:185,haz:'ice'},{n:'Bone Desert',h:40,s:35,l:30,ah:50,haz:''},{n:'Toxic Swamp',h:95,s:40,l:16,ah:80,haz:'mud'},{n:'Obsidian Keep',h:265,s:28,l:15,ah:280,haz:''},{n:'Magma Fields',h:20,s:55,l:15,ah:35,haz:'lava'},{n:'Void Rift',h:245,s:45,l:11,ah:230,haz:'grav'},{n:'Rotten Wood',h:70,s:30,l:18,ah:45,haz:'mud'},{n:'Crystal Caves',h:185,s:35,l:19,ah:320,haz:'ice'},{n:'Blood Sea',h:350,s:50,l:15,ah:355,haz:'grav'},{n:'Clockwork Hell',h:30,s:20,l:22,ah:42,haz:''}];
+const BIOMES=[{n:'Mossy Crypt',h:130,s:22,l:20,ah:100,haz:''},{n:'Hellstone Caverns',h:5,s:45,l:17,ah:15,haz:'lava'},{n:'Frozen Abyss',h:200,s:40,l:24,ah:185,haz:'ice'},{n:'Bone Desert',h:40,s:35,l:30,ah:50,haz:''},{n:'Toxic Swamp',h:95,s:40,l:16,ah:80,haz:'mud'},{n:'Obsidian Keep',h:265,s:28,l:15,ah:280,haz:''},{n:'Magma Fields',h:20,s:55,l:15,ah:35,haz:'lava'},{n:'Void Rift',h:245,s:45,l:11,ah:230,haz:'grav'},{n:'Rotten Wood',h:70,s:30,l:18,ah:45,haz:'mud'},{n:'Crystal Caves',h:185,s:35,l:19,ah:320,haz:'ice'},{n:'Blood Sea',h:350,s:50,l:15,ah:355,haz:'grav'},{n:'Clockwork Hell',h:30,s:20,l:22,ah:42,haz:''},{n:'Throne of Hell',h:0,s:60,l:11,ah:20,haz:'lava'}];
 const ROM=['','II','III','IV','V','VI','VII','VIII','IX'];
 const DECOR=[['..m..','.mmm.','mmmmm'],['a.a','.a.','aaa'],['w..w','wwww','w..w'],['d.d.d','ddddd']];
-function setMap(m,bd){curMap=m;const b=bd||BIOMES[m%BIOMES.length],cyc=bd?0:Math.floor(m/BIOMES.length),h=(b.h+cyc*29)%360,s=b.s,l=b.l,rr=mul(bd?Math.floor(Math.random()*1e9):m*911+5),hs=(a,x,y)=>`hsl(${a} ${x}% ${y}%)`;
+function setMap(m,bd){curMap=m;const b=bd||(m==9?BIOMES[12]:BIOMES[m%12]),cyc=bd?0:Math.floor(m/12),h=(b.h+cyc*29)%360,s=b.s,l=b.l,rr=mul(bd?Math.floor(Math.random()*1e9):m*911+5),hs=(a,x,y)=>`hsl(${a} ${x}% ${y}%)`;
  const fl=[hs(h,s,l),hs(h,s,l-3),hs(h,s,l+4),hs(h,s,l+8)],wl=[hs(h,Math.max(0,s-6),l+13),hs(h,Math.max(0,s-6),l+5)],acc=hs((b.ah+cyc*29)%360,85,62);
  MAP={m,n:b.n+(cyc?' '+ROM[cyc]:''),haz:b.haz,acc,void:hs(h,s,Math.max(3,l-9)),mud:[],wells:[],art:[],str:[],portal:null,mudc:[hs(h,s+10,l-6),hs(h,s+10,l-2)]};
  R=bd?bd.R:(800+((m*37)%5)*50)*3;
@@ -171,16 +194,17 @@ const TYPES=[
  {n:'Wraiths',k:'wraith',hp:55,s:95,d:14,r:14,c:'#7a62b0',ghost:1},{n:'Hell Knights',k:'knight',hp:160,s:68,d:22,r:18,c:'#7b8a98'},{n:'Gargoyles',k:'garg',hp:80,s:105,d:16,r:15,c:'#5d6f86',charge:1},{n:'Bone Warlocks',k:'lich',hp:100,s:60,d:14,r:16,c:'#e8e2d0',shoot:1}];
 // ---------- story and relics ----------
 const ACTS=[
- {t:'ACT I: THE ASHEN GATE',p:['The sun died on the night the Rift tore open above Emberfall.','Demons poured out and carried the Sunstone away from the village shrine. Without it the winter will never end, and by spring nobody in Emberfall will be alive.','You are Brannoch, the last axe-warden. Follow the Rift down through one hundred realms. Every Warden carries a shard of the Sunstone. Take every shard back.']},
- {t:'ACT II: THE DROWNED HALLS',p:['Twenty shards hum in your satchel. Each one holds a memory of home: bread rising, bells ringing, children laughing in the square.','The Rift floods the halls below. The Wardens here are older and crueler. They remember the day the demons first fell.']},
- {t:'ACT III: THE BONE CROWN WASTES',p:['Forty shards. The Abyss King knows you are coming, and the demons have started to speak your name.','The relics you find down here belonged to your neighbours, lost when the Rift swallowed their homes. Hold on to them. They are all that is left of Emberfall in this place.']},
- {t:'ACT IV: THE VOID STAIR',p:['Sixty shards. The Sunstone is almost whole again, and its light hurts the dark. The dark hits back.','The stair has no top and no bottom. Keep falling. Keep swinging.']},
- {t:'ACT V: THE THRONE OF THE ABYSS',p:['Eighty shards. You can feel the Sunstone calling from the throne room, a warm weight in the cold.','One more Warden at every gate, and then the king who started all of this. For Emberfall.']}];
-const ENDING=['The Abyss King falls. His crown cracks and the last shard rolls to your feet.','You press the hundred shards together. The Sunstone blazes, and every realm of the Abyss goes quiet.','Far above, dawn breaks over Emberfall for the first time in a thousand days. Somebody is ringing the shrine bell. You are going home.'];
+ {t:'ACT I: THE ASHEN GATE',p:['The sun died on the night the Rift tore open above Emberfall.','Demons poured out and carried the Sunstone away from the village shrine. Without it the winter will never end, and by spring nobody in Emberfall will be alive.','You are Brannoch, the last axe-warden. Follow the Rift down through ten realms. Every Warden carries a shard of the Sunstone. Take every shard back, and at the bottom, face the Devil who started it all.']},
+ {t:'ACT II: THE DROWNED HALLS',p:['Two shards hum in your satchel. Each one holds a memory of home: bread rising, bells ringing, children laughing in the square.','The Rift floods the halls below. The Wardens here are older and crueler. They remember the day the demons first fell.']},
+ {t:'ACT III: THE BONE CROWN WASTES',p:['Four shards. The Devil knows you are coming, and the demons have started to speak your name.','The relics you find down here belonged to your neighbours, lost when the Rift swallowed their homes. Hold on to them. They are all that is left of Emberfall in this place.']},
+ {t:'ACT IV: THE VOID STAIR',p:['Six shards. The Sunstone is almost whole again, and its light hurts the dark. The dark hits back.','The stair has no top and no bottom. Keep falling. Keep swinging.']},
+ {t:'ACT V: THE LAST GATES',p:['Eight shards. You can feel the Sunstone calling from far below, a warm weight in the cold.','Two realms left. One more Warden at every gate, and then the Devil himself. For Emberfall.']},
+ {t:'ACT VI: THE THRONE OF HELL',p:['Nine shards. The air burns. Every wall here is made of screaming faces, and every face knows your name.','He waits on the throne at the end of the hall. The Devil. The last shard is his. Take it, and go home.']}];
+const ENDING=['The Devil falls. His crown cracks and the last shard rolls to your feet.','You press the ten shards together. The Sunstone blazes, and every realm of the Abyss goes quiet.','Far above, dawn breaks over Emberfall for the first time in a thousand days. Somebody is ringing the shrine bell. You are going home.'];
 const EMBER=[
  ['Stay close to the light, Brannoch.','The gate remembers every warden who tried.','Smell that? Smoke and old wheat. Home.','Keep the shards warm.','One realm at a time.'],
  ['The water is cold but your axes are warm.','I hear bells in the deep.','These halls were a temple once.','The Wardens grow bolder. So do you.','Do not look down.'],
- ['Bones everywhere. Keep moving.','Something here smells like Emberfall.','The king is watching.','Every shard makes me brighter.','Rest later. Swing now.'],
+ ['Bones everywhere. Keep moving.','Something here smells like Emberfall.','The Devil is watching.','Every shard makes me brighter.','Rest later. Swing now.'],
  ['The stair hums with the Sunstone.','Even the void flinches from you.','Almost half the dark is gone.','Do not trust the stars down here.','Keep falling forward.'],
  ['I can feel the throne from here.','You came so far, Brannoch.','Home is near. I can taste it.','Nearly there. Nearly there.','For Emberfall.']];
 const RELICS={
@@ -212,6 +236,7 @@ wraith:['Your death whispers','Cold hands await you','The grave knows you','I se
 knight:['For the Dark King!','Kneel or perish','Hell demands blood','Your oath is ash','Damned be your axes','Serve or die, warden','The abyss commands'],
 garg:['I watch from the dark','Judgment falls, mortal','Stone remembers sin','Fall, mortal... fall','No light shall save you','Cursed to hunt you','Night eternal'],
 lich:['Death is a doorway','Rise, children of ash','Your bones are mine','Join the damned','The grave hungers','Your soul, my fuel','Eternity in torment'],
+devil:['I was old before your sun','Your light is a candle, worm','Every realm is mine','Kneel, last warden','I never lose, mortal','You cannot kill what you fear'],
 boss:['Tremble, last warden','I am the abyss','Your light is doomed','All realms shall burn','Kneel before darkness','Hell crowns me king','Your end is written']};
 let QB=[],qcd=0;
 function pentagram(x,cx,cy,r,col){const P5=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5;P5.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}x.fillStyle=col;
@@ -223,7 +248,7 @@ function zbake(s,boss){const cc=tbake(s,'#f1e6d8',7),n=Math.max(1,s.length),cw=c
    if(sh==0)x.fillRect(cx,y,1,1);else if(sh==1)x.fillRect(cx-1,y,3,1);else if(sh==2)x.fillRect(cx,y,1,2);else{x.fillRect(cx-1,y,1,1);x.fillRect(cx,y+1,1,1);x.fillRect(cx+1,y,1,1)}}}
  const my=Math.round(o.height/2);pentagram(x,6,my,4,'#ff3a4a');pentagram(x,o.width-7,my,4,'#ff3a4a');return o}
 function say2(e,txt){sfx('blip',e.r||12);QB.push({e,s:txt.toUpperCase(),l:2})}
-function quip(e){if(qcd>0||Math.random()>.55)return;const L=QUIPS[e.boss?'boss':e.k];if(!L)return;qcd=e.boss?1.2:1.6;sfx('blip',e.r||12);QB.push({e,s:L[Math.floor(Math.random()*L.length)].toUpperCase(),l:2})}
+function quip(e){if(qcd>0||Math.random()>.55)return;const L=QUIPS[e.dev?'devil':e.boss?'boss':e.k];if(!L)return;qcd=e.boss?1.2:1.6;sfx('blip',e.r||12);QB.push({e,s:L[Math.floor(Math.random()*L.length)].toUpperCase(),l:2})}
 // ---------- sound and music ----------
 const AU={mv:1,c:null,on:true,step:0,next:0,gc:0};
 try{AU.on=localStorage.getItem('whirlaxe-mute')!='1';const v=parseFloat(localStorage.getItem('whirlaxe-mv'));if(v>=0&&v<=1)AU.mv=v}catch(e){}
@@ -422,14 +447,14 @@ const keys={};let stick=null;
 function newP(){P={x:0,y:0,vx:0,vy:0,hp:100,max:100,spd:190,pow:1,reach:1,spin:1,a:0,xp:0,need:32,lv:1,inv:0,dash:0,cd:0,dx:1,dy:0,mag:70,keys:0,throw:0,tt:0,regen:0,rage:0,axes:2,vamp:0,fan:1,armor:1,xpm:1,up:{},evo:{},edge:{fire:0,frost:0,great:0,storm:0},last:'',relics:{},dcd:1.6,items:{},revive:0,em:1,burn:0}}
 function startRun(cp){DG=null;QB=[];newP();E=[];D=[];S=[];F=[];Zn=[];B=[];wave=0;t=0;kills=0;pend=0;curMap=-1;hz=2;if(cp){Object.assign(P,cp.P);wave=cp.wave;kills=cp.kills}next()}
 function reset(){startRun(null)}
-function saveCP(){try{const p=JSON.parse(JSON.stringify(P));p.hp=p.max;p.edge={fire:0,frost:0,great:0,storm:0};p.inv=0;p.cd=0;p.dash=0;p.rage=0;p.x=0;p.y=0;p.vx=0;p.vy=0;p.tt=0;localStorage.setItem('whirlaxe-cp',JSON.stringify({P:p,wave:wave-1,kills,v:3}))}catch(e){}}
+function saveCP(){try{const p=JSON.parse(JSON.stringify(P));p.hp=p.max;p.edge={fire:0,frost:0,great:0,storm:0};p.inv=0;p.cd=0;p.dash=0;p.rage=0;p.dark=0;p.rev=0;p.slowT=0;p.x=0;p.y=0;p.vx=0;p.vy=0;p.tt=0;localStorage.setItem('whirlaxe-cp',JSON.stringify({P:p,wave:wave-1,kills,v:3}))}catch(e){}}
 function loadCP(){try{const o=JSON.parse(localStorage.getItem('whirlaxe-cp'));return o&&o.v==3?o:null}catch(e){return null}}
 function next(){wave++;const m=Math.floor((wave-1)/10),newMap=m!==curMap;if(newMap){setMap(m);if(wave>1){P.hp=P.max;saveCP()}}
  const boss=wave%10==0,bi=wave/10,newest=(wave-1)%TYPES.length,seen=Math.min(wave,TYPES.length),elite=Math.floor((wave-1)/TYPES.length)>0;queue=[];
  const n=Math.min(8+wave*4,80);for(let i=0;i<n;i++)queue.push(Math.random()<.65?newest:Math.floor(Math.random()*seen));
  if(boss)queue.unshift('boss');spawnT=1;
- msgL=[];if(newMap){if(wave>1)msgL.push('SUNSTONE SHARD '+m+'/100 RECOVERED');msgL.push('MAP '+(m+1)+': '+MAP.n);msgL.push('EMBER: '+EMBER[Math.min(4,Math.floor(m/20))][(m*7+3)%5]);if(MAP.portal)msgL.push('A RIFT PORTAL LURKS SOMEWHERE HERE');if(m%20==0)storyQ=m/20}
- if(boss){const d=bossDef(bi);msgL.push('BOSS '+bi+': '+d.name);msgL.push(d.mech.map(k=>MN[k]).join(' / '))}else msgL.push('WAVE '+wave+': '+(elite?'ELITE ':'')+TYPES[newest].n);
+ msgL=[];if(newMap){if(wave>1)msgL.push('SUNSTONE SHARD '+m+'/10 RECOVERED');msgL.push('MAP '+(m+1)+': '+MAP.n);msgL.push('EMBER: '+EMBER[Math.min(4,Math.floor(m/2))][(m*7+3)%5]);if(MAP.portal)msgL.push('A RIFT PORTAL LURKS SOMEWHERE HERE');if(m%2==0&&m<=8)storyQ=m/2;else if(m==9)storyQ=5}
+ if(boss){const d=bossDef(bi);msgL.push((bi==10?'FINAL BOSS: ':'BOSS '+bi+': ')+d.name);msgL.push(d.mech.map(k=>MN[k]).join(' / '))}else msgL.push('WAVE '+wave+': '+(elite?'ELITE ':'')+TYPES[newest].n);
  msgL=msgL.map(s=>s.toUpperCase());msgT=newMap?5.5:boss?3.4:2.5;sfx(boss?'boss':newMap?'map':'wave');
  if(wave>1){P.hp=Math.min(P.max,P.hp+40);if(wave%2==0)drop(P.x+90,P.y,'w',TRK[((wave-2)/2)%TRK.length])}}
 function spawn(k,x,y,mini){if(k=='guard'){spawn(7,x,y);const g2=E[E.length-1];g2.hp*=2.5;g2.max=g2.hp;g2.r*=1.35;g2.d*=1.1;g2.guard=1;return}const boss=k=='boss',bi=Math.floor(wave/10),def=boss?bossDef(bi):null,b=boss?{k:'boss',hp:470*(1+.05*bi),s:62*def.spd,d:20,r:46,c:def.col}:TYPES[k];
@@ -439,6 +464,7 @@ function spawn(k,x,y,mini){if(k=='guard'){spawn(7,x,y);const g2=E[E.length-1];g2
  const dm=1+Math.min(wave,60)*.05+Math.max(0,wave-60)*.01;
  const e={...b,boss,mini,elite,ph:rnd(0,6),x,y,hp:b.hp*m*em*(mini?.35:1),max:b.hp*m*em*(mini?.35:1),r:b.r*(mini?.65:1),d:b.d*dm,s:b.s*(1+Math.min(wave,20)*.012),hit:0,flash:0,burn:0,slow:0,st:rnd(1,3),vx:0,vy:0,split:b.split&&!mini};
  if(boss){e.bi=bi;e.name=def.name;e.mech=def.mech.map(k=>({k,t:rnd(1.5,3),s:def.cds,act:0,w:0,f:0}));e.keep=def.keep;e.bc=def.acc;e.oa=0;e.orbN=3+Math.floor(bi/20);e.blk=0;e.shield=0}
+if(boss&&def.dev){e.hp*=2.4;e.max=e.hp;e.d*=1.25;e.r=52;e.dev=1}
  E.push(e)}
 function drop(x,y,k,v){D.push({x,y,k,v,age:0})}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(40,220);F.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.2,.5),c})}}
@@ -455,6 +481,9 @@ function dash(){if(state=='play'&&P.cd<=0){P.dash=.18;P.cd=P.dcd;sfx('dash');P.i
 function shoot(e,a,sp,o){S.push({x:e.x,y:e.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:(o&&o.l)||3.2,d:e.d*.7,h:o&&o.h,c:e.bc})}
 function ring(e,n,sp,off){for(let i=0;i<n;i++)shoot(e,(off||0)+i*TAU/n,sp)}
 function bossAI(e,dt){
+ if(e.dev){const f=e.hp/e.max,add=(ks,txt,say)=>{for(const k of ks)e.mech.push({k,t:rnd(1.5,3),s:e.mech[0].s,act:0,w:0,f:0});shake=.6;burst(e.x,e.y,'#ff3a1a',70);msgL=[txt];msgT=2.6;say2(e,say);sfx('boss')};
+  if(!e.p2&&f<.66){e.p2=1;add(['rain','laser'],'PHASE 2: HELLFIRE RAINS','Let hell rain, warden!')}
+  if(!e.p3&&f<.33){e.p3=1;add(['wall','spiral','curse','dark'],'PHASE 3: THE DEVIL UNLEASHED','I am the end of all light!')}}
  if(!e.rage&&e.hp<e.max*.35){e.rage=1;shake=.4;burst(e.x,e.y,'#ff4a3a',40);msgL=['RAGE!'];msgT=1.4}
  const cm=e.rage?.7:1,ang=Math.atan2(P.y-e.y,P.x-e.x),dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
  if(e.shield>0)e.shield-=dt;
@@ -474,13 +503,21 @@ function bossAI(e,dt){
    case'laser':if(m.t<=0){m.t=6.5*cd;B.push({o:e,x:e.x,y:e.y,a:ang,t:0,delay:1.1,life:.8,w:24,rot:rnd(-1.1,1.1),d:e.d*1.1})}break;
    case'orbit':e.oa+=dt*1.9;for(let k=0;k<e.orbN;k++){const a=e.oa+k*TAU/e.orbN,ox=e.x+Math.cos(a)*(e.r+55),oy=e.y+Math.sin(a)*(e.r+55);if(Math.hypot(P.x-ox,P.y-oy)<16)damageMe(e.d*.6)}break;
    case'pull':if(m.act>0){m.act-=dt;if(d>e.r+20){P.x+=dx/d*150*dt;P.y+=dy/d*150*dt}if(Math.random()<.5){const a=rnd(0,TAU);F.push({x:e.x+Math.cos(a)*170,y:e.y+Math.sin(a)*170,vx:-Math.cos(a)*170,vy:-Math.sin(a)*170,l:.9,c:e.bc})}}else if(m.t<=0){m.t=7.5*cd;m.act=1.6}break;
+   case'rain':if(m.t<=0){m.t=3.8*cd;const k=6+Math.floor(e.bi/2);for(let i=0;i<k;i++)Zn.push({x:P.x+rnd(-260,260),y:P.y+rnd(-200,200),r:46,t:0,delay:.9+i*.12,life:.3,dmg:e.d*.9,c:'#ff7a2f'})}break;
+   case'wall':if(m.t<=0){m.t=5.6*cd;const a0=rnd(0,TAU),ux=Math.cos(a0),uy=Math.sin(a0),gap=Math.floor(rnd(-5,6));for(let i=-9;i<=9;i++){if(Math.abs(i-gap)<=1)continue;S.push({x:P.x+ux*380-uy*i*32,y:P.y+uy*380+ux*i*32,vx:-ux*125,vy:-uy*125,l:6,d:e.d*.7,c:e.bc})}}break;
+   case'freeze':if(m.t<=0){m.t=7*cd;Zn.push({x:e.x,y:e.y,r:210,t:0,delay:1,life:.3,dmg:e.d*.6,c:'#7ff9ff',frz:1})}break;
+   case'dark':if(m.t<=0){m.t=11*cd;P.dark=4.5;msgL=['LIGHTS OUT!'];msgT=1.4}break;
+   case'quake':if(m.act>0){m.act-=dt;m.f-=dt;if(m.f<=0){m.f=.5;m.n=(m.n||0)+1;ring(e,18,130,m.n*.17)}}else if(m.t<=0){m.t=6.5*cd;m.act=1.6;m.f=0}break;
+   case'curse':if(m.t<=0){m.t=10*cd;P.rev=3.5;msgL=['CURSED! CONTROLS REVERSED'];msgT=1.6}break;
+   case'fury':e.s0=e.s0||e.s;e.s=e.s0*(1+(1-Math.max(0,e.hp/e.max))*1.1);break;
    case'trail':if(m.t<=0){m.t=.45;Zn.push({x:e.x,y:e.y,r:30,t:0,delay:.15,life:4,dmg:e.d*.25,c:'#8fd13a'})}break}}}
 // ---------- update ----------
-function update(dt){t+=dt;qcd-=dt;for(const q of QB)q.l-=dt;QB=QB.filter(q=>q.l>0&&E.includes(q.e));for(const k of TRK)if(P.edge[k]>0)P.edge[k]-=dt;msgT-=dt;shake-=dt;mapFade-=dt;P.inv-=dt;P.cd-=dt;P.dash-=dt;P.rage-=dt;P.hp=Math.min(P.max,P.hp+P.regen*dt);
+function update(dt){t+=dt;qcd-=dt;for(const q of QB)q.l-=dt;QB=QB.filter(q=>q.l>0&&E.includes(q.e));for(const k of TRK)if(P.edge[k]>0)P.edge[k]-=dt;msgT-=dt;shake-=dt;mapFade-=dt;P.inv-=dt;P.dark-=dt;P.rev-=dt;P.slowT-=dt;P.cd-=dt;P.dash-=dt;P.rage-=dt;P.hp=Math.min(P.max,P.hp+P.regen*dt);
  let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(stick){mx=(stick.x-stick.ox)/50;my=(stick.y-stick.oy)/50}
+ if(P.rev>0){mx=-mx;my=-my}
  const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}if(l>.1){P.dx=mx/Math.min(l,1);P.dy=my/Math.min(l,1)}
- let sp=P.spd;if(MAP.mud.some(m=>Math.hypot(P.x-m.x,P.y-m.y)<m.r))sp*=.55;
+ let sp=P.spd;if(MAP.mud.some(m=>Math.hypot(P.x-m.x,P.y-m.y)<m.r))sp*=.55;if(P.slowT>0)sp*=.5;
  if(P.dash>0){P.x+=P.dx*700*dt;P.y+=P.dy*700*dt;P.vx=P.dx*300;P.vy=P.dy*300}
  else{const k=Math.min(1,dt*(MAP.haz=='ice'?2.2:40));P.vx+=(mx*sp-P.vx)*k;P.vy+=(my*sp-P.vy)*k;P.x+=P.vx*dt;P.y+=P.vy*dt}
  if(MAP.haz=='grav')for(const w of MAP.wells){const dx=w.x-P.x,dy=w.y-P.y,q=Math.hypot(dx,dy);if(q<420){if(q>30){const f=(1-q/420)*110;P.x+=dx/q*f*dt;P.y+=dy/q*f*dt}else damageMe(10)}}
@@ -519,7 +556,7 @@ function update(dt){t+=dt;qcd-=dt;for(const q of QB)q.l-=dt;QB=QB.filter(q=>q.l>
   else if(Math.hypot(P.x-s.x,P.y-s.y)<18){damageMe(s.d);s.l=0}
   else if(Math.hypot(P.x-s.x,P.y-s.y)<len+6){const sa=Math.atan2(s.y-P.y,s.x-P.x);for(let i=0;i<n;i++)if(Math.cos(sa-P.a-i*TAU/n)>.9){s.l=0;break}}}
  S=S.filter(s=>s.l>0);if(S.length>500)S.length=500;
- for(const z of Zn){z.t+=dt;if(z.t>=z.delay&&z.t<z.delay+z.life&&Math.hypot(P.x-z.x,P.y-z.y)<z.r+10)damageMe(z.dmg)}Zn=Zn.filter(z=>z.t<z.delay+z.life);
+ for(const z of Zn){z.t+=dt;if(z.t>=z.delay&&z.t<z.delay+z.life&&Math.hypot(P.x-z.x,P.y-z.y)<z.r+10){damageMe(z.dmg);if(z.frz)P.slowT=3}}Zn=Zn.filter(z=>z.t<z.delay+z.life);
  for(const b of B){b.t+=dt;if(b.o){b.x=b.o.x;b.y=b.o.y}if(b.t<b.delay-.35)b.a=Math.atan2(P.y-b.y,P.x-b.x);else if(b.t>=b.delay)b.a+=b.rot*dt;
   if(b.t>=b.delay&&b.t<b.delay+b.life){const dx=Math.cos(b.a),dy=Math.sin(b.a),rx=P.x-b.x,ry=P.y-b.y;if(rx*dx+ry*dy>0&&Math.abs(rx*dy-ry*dx)<b.w/2+12)damageMe(b.d)}}
  const dead=E.filter(e=>e.hp<=0);E=E.filter(e=>e.hp>0);dead.forEach(die);B=B.filter(b=>b.t<b.delay+b.life&&(!b.o||E.includes(b.o)));
@@ -572,7 +609,7 @@ function pool(){const evo=Object.keys(EVO).filter(k=>!P.evo[k]&&Object.entries(E
  const out=[];if(evo.length)out.push({id:evo[Math.floor(Math.random()*evo.length)],evo:1});
  for(const k of Object.keys(UP).sort(()=>Math.random()-.5)){if(out.length>=3)break;out.push({id:k})}return out}
 function axTxt(sep){sep=sep||' · ';const a=[P.axes+' axes'];for(const k of TRK)if(P.edge[k]>0)a.push(TR[k].n.split(' ')[0]+' '+Math.ceil(P.edge[k])+'s');return a.join(sep)}
-function buildHTML(){let h='<p class="build"><b>Goal:</b> recover the Sunstone. Shards '+Math.floor((wave-1)/10)+'/100<br><b>Axes:</b> '+axTxt()+'<br><b>Upgrades:</b> '+(Object.keys(P.up).map(k=>UP[k].n+' '+P.up[k]).join(', ')||'none yet')+'<br><b>Relics:</b> '+(Object.keys(P.relics).map(k=>RELICS[k].n+' x'+P.relics[k]).join(', ')||'none yet')+'<br><b>Treasures:</b> '+(Object.keys(P.items).map(k=>ITEMS[k].n).join(', ')||'none yet');
+function buildHTML(){let h='<p class="build"><b>Goal:</b> recover the Sunstone. Shards '+Math.floor((wave-1)/10)+'/10<br><b>Axes:</b> '+axTxt()+'<br><b>Upgrades:</b> '+(Object.keys(P.up).map(k=>UP[k].n+' '+P.up[k]).join(', ')||'none yet')+'<br><b>Relics:</b> '+(Object.keys(P.relics).map(k=>RELICS[k].n+' x'+P.relics[k]).join(', ')||'none yet')+'<br><b>Treasures:</b> '+(Object.keys(P.items).map(k=>ITEMS[k].n).join(', ')||'none yet');
  const ev=Object.keys(P.evo).map(k=>EVO[k].n);if(ev.length)h+='<br><b>Evolved:</b> '+ev.join(', ');
  const left=Object.keys(EVO).filter(k=>!P.evo[k]).map(k=>EVO[k].n+' ('+Object.entries(EVO[k].need).map(([a,b])=>UP[a].n+' '+Math.min(P.up[a]||0,b)+'/'+b).join(', ')+')');
  return h+'<br><b>Evolutions to unlock:</b> '+left.join('; ')+'</p>'}
@@ -619,11 +656,14 @@ function drawHero(){const ws=wstat(),len=ws.len*P.reach,n=P.axes;
  for(let i=0;i<n;i++){const a=P.a+i*TAU/n,dx=Math.cos(a),dy=Math.sin(a);pline(P.x+dx*14,P.y+dy*14,P.x+dx*(len-14),P.y+dy*(len-14),'#a8703c',6);const idx=Math.round((((a%TAU)+TAU)%TAU)/TAU*24)%24;dsp(headSpr(ws.c,idx),P.x+dx*(len-24),P.y+dy*(len-24))}
  const sp=Math.hypot(P.vx,P.vy),mv=sp>30&&Math.floor(t*10)%2?1:0;if(sp>30){const ca=P.vx/sp,sa=P.vy/sp;if(Math.abs(ca)>.6){P.fd=2;P.fl=ca<0?1:0}else{P.fd=sa>0?0:1}}if(P.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.4;dsp(heroFor(P.rage>0?1:0,mv,P.fd||0,P.fd==2?P.fl||0:0),P.x,P.y);g.globalAlpha=1}
 function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled=false;
+ if(P.dark>0){const a=Math.min(1,P.dark),gr=g.createRadialGradient(HW/2,HH/2,26,HW/2,HH/2,60);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,'+(.94*a)+')');g.fillStyle=gr;g.fillRect(0,0,HW,HH)}
+ if(P.rev>0)ptext('CONTROLS REVERSED',HW/2,HH-30,8,'#d9a0ff','center');
+ if(P.slowT>0)ptext('FROZEN',HW/2,HH-40,8,'#7ff9ff','center');
  const HW=W/HS,L=Math.round(4+SA.l/HS),T=Math.round(4+SA.t/HS),RT=Math.round(HW-4-SA.r/HS),bw=Math.max(40,Math.min(80,Math.floor(RT-L-52))),hpf=Math.max(0,P.hp/P.max);
  g.fillStyle='#000';g.fillRect(L-1,T-1,bw+2,9);g.fillStyle='#5a1a1a';g.fillRect(L,T,bw,7);g.fillStyle='#e8544a';g.fillRect(L,T,Math.round(bw*hpf),7);g.fillStyle='#ff8a80';g.fillRect(L,T,Math.round(bw*hpf),1);
  g.fillStyle='#000';g.fillRect(L-1,T+9,bw+2,5);g.fillStyle='#124a42';g.fillRect(L,T+10,bw,3);g.fillStyle='#52e0c4';g.fillRect(L,T+10,Math.round(bw*Math.min(1,P.xp/P.need)),3);
  ptext(Math.ceil(Math.max(0,P.hp))+'/'+P.max,L,T+16,7,'#fff');ptext('LV '+P.lv+'  '+P.axes+' AXES',L,T+27,7,'#fff');{let ey=T+40;for(const k of TRK)if(P.edge[k]>0){ptext(TR[k].n.toUpperCase()+' '+Math.ceil(P.edge[k]),L,ey,7,TR[k].c);ey+=11}}
- ptext(DG?'RIFT ROUND '+DG.round+'/3':'WAVE '+wave+'/'+MAXW,RT,T,8,'#ffbf3f','right');ptext(MAP.n.toUpperCase(),RT,T+12,7,'#d6e6dc','right');ptext(kills+' KILLS',RT,T+24,7,'#fff','right');ptext('SHARDS '+Math.floor((wave-1)/10)+'/100',RT,T+36,7,'#ffd24a','right');ptext('KEYS '+Math.min(P.keys,99)+'/'+KEYN,RT,T+48,7,P.keys>=KEYN?'#7dff9a':'#ffe9a0','right');
+ ptext(DG?'RIFT ROUND '+DG.round+'/3':'WAVE '+wave+'/'+MAXW,RT,T,8,'#ffbf3f','right');ptext(MAP.n.toUpperCase(),RT,T+12,7,'#d6e6dc','right');ptext(kills+' KILLS',RT,T+24,7,'#fff','right');ptext('SHARDS '+Math.floor((wave-1)/10)+'/10',RT,T+36,7,'#ffd24a','right');ptext('KEYS '+Math.min(P.keys,99)+'/'+KEYN,RT,T+48,7,P.keys>=KEYN?'#7dff9a':'#ffe9a0','right');
  const bo=E.find(e=>e.boss);if(bo){const bww=Math.round(Math.min(150,HW-16)),bx=Math.round(HW/2-bww/2),by=T+62;ptext(bo.name.toUpperCase(),HW/2,by-10,7,'#fff','center');g.fillStyle='#000';g.fillRect(bx-1,by-1,bww+2,7);g.fillStyle='#4a1020';g.fillRect(bx,by,bww,5);g.fillStyle=bo.shield>0?'#6fd6ff':bo.rage?'#ff4a3a':'#d84364';g.fillRect(bx,by,Math.round(bww*Math.max(0,bo.hp/bo.max)),5)}
  const HH=H/HS,mr=18,mx=L+mr+1,my=Math.round(HH-SA.b/HS)-mr-5,msc=(mr-2)/R,dot=(x,y,c,z)=>{g.fillStyle=c;g.fillRect(mx+Math.round(x*msc)-(z>>1),my+Math.round(y*msc)-(z>>1),z,z)};
  g.globalAlpha=.6;udisc(mx,my,mr,'#000');g.globalAlpha=1;uring(mx,my,mr,1,'#9fb3a8');
@@ -656,7 +696,7 @@ function draw(){const d=DPR;g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=
  g.restore();drawHUD()}
 let last=0;function loop(n){const dt=Math.min(.033,(n-last)/1000||0);last=n;dashEl.style.setProperty('--p',Math.max(0,Math.min(1,1-P.cd/P.dcd)));dashEl.classList.toggle('cool',P.cd>0);if(state=='play')update(dt);else if(state=='title')P.a+=dt*4;draw();requestAnimationFrame(loop)}
 reset();state='title';
-function titleScreen(){const cp=loadCP();show('<h1>Whirlaxe Arena</h1><p>The sun died the night the Rift opened over Emberfall, and demons stole the Sunstone. You are Brannoch, the last axe-warden. Fight down through 100 realms, take a Sunstone shard from every Warden, and bring the dawn home.</p><p>Hunt Emberfall relics across each huge map, use ruined shrines and altars, and watch for rift portals that lead to treasure dungeons. Demons drop golden keys: collect 10 to unlock a portal. Axe edges are short boosts. Level-ups stack, and the right combinations unlock evolutions.</p><p>'+(coarse?'Drag anywhere to move. Tap DASH to dodge.':'WASD or arrows to move, Space to dash, P to pause.')+'</p>');
+function titleScreen(){const cp=loadCP();show('<h1>Whirlaxe Arena</h1><p>The sun died the night the Rift opened over Emberfall, and demons stole the Sunstone. You are Brannoch, the last axe-warden. Fight down through ten realms, take a Sunstone shard from every Warden, and face the Devil to bring the dawn home.</p><p>Hunt Emberfall relics across each huge map, use ruined shrines and altars, and watch for rift portals that lead to treasure dungeons. Demons drop golden keys: collect 10 to unlock a portal. Axe edges are short boosts. Level-ups stack, and the right combinations unlock evolutions.</p><p>'+(coarse?'Drag anywhere to move. Tap DASH to dodge.':'WASD or arrows to move, Space to dash, P to pause.')+'</p>');
  if(cp)btn('Continue from wave '+(cp.wave+1)+'<small>Checkpoint from the start of that map</small>',()=>go(cp));
  btn(cp?'New run':'Start fighting',()=>go(null))}
 titleScreen();
