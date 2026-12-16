@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="wrap"><canvas id="c" aria-label="Game arena"></canvas><button id="pause">PAUSE</button><button id="snd">SND ON</button><button id="mus">MUSIC 100</button><button id="dash" aria-label="Dash">DASH</button><div id="ov"></div></div>
+<div id="wrap"><canvas id="c" aria-label="Game arena"></canvas><button id="pause">PAUSE</button><button id="snd">SND ON</button><label id="musw">MUSIC <input id="mus" type="range" min="1" max="100" value="100"> <span id="musv">100</span></label><button id="dash" aria-label="Dash">DASH</button><div id="ov"></div></div>
 <script src="game.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

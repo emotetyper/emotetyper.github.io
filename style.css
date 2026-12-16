@@ -15,7 +15,9 @@ button.evo{background:#4a3a14;border-color:#fff25a}
 button.evo small{color:#ffe9a0}
 .build{text-align:left;font-size:.64rem;line-height:1.9;color:#e6efe9}.build b{color:var(--fg)}
 #snd{position:absolute;right:96px;top:62px;padding:6px 10px;font-size:.6rem;min-height:38px;border-width:3px}
-#mus{position:absolute;right:12px;top:106px;padding:6px 10px;font-size:.6rem;min-height:38px;border-width:3px}
+#musw{position:absolute;right:12px;top:106px;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:.6rem;color:#d6e6dc;background:#1a2420;border:3px solid #52665c;touch-action:manipulation}
+#musw input{width:110px;accent-color:#ffbf3f}
+#musv{min-width:3ch;text-align:right;color:#ffbf3f}
 #pause{position:absolute;right:12px;top:62px;padding:6px 10px;font-size:.6rem;min-height:38px;border-width:3px}
 #dash{position:absolute;right:18px;bottom:22px;width:88px;height:88px;min-height:0;padding:0;font-size:.7rem;--p:1;color:#fff;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000;touch-action:none;background:linear-gradient(to top,#c8901f calc(var(--p)*100%),#20312b 0)}
 #dash.cool{color:var(--mute)}
