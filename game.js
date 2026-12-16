@@ -202,17 +202,17 @@ function wrapL(s,n){const out=[];let line='';for(const w of s.split(' ')){if((li
 function checkStory(){if(storyQ!==null){const a=ACTS[storyQ];storyQ=null;state='story';show('<h1>'+a.t+'</h1>'+a.p.map(x=>'<p>'+x+'</p>').join(''));btn('Continue',()=>resume())}}
 function go(cp){startRun(cp);resume();checkStory()}
 // ---------- enemy quips ----------
-const QUIPS={imp:['Your soul is mine!','Feed me your gems!','Little warden... tasty','The Rift hungers','Scream for me!'],
-hound:['The pack smells blood','Run, warden, run','Hellhounds hunger','Fresh meat!','Your bones are mine'],
-behemoth:['Be crushed!','I swallow suns','Kneel before me','The earth shakes','Flesh to dust'],
-fiend:['Burn, warden, burn!','Taste the flames!','Ash is all you are','Feel the fire!','Hellfire takes you'],
-bull:['Gored on my horns!','Blood for the king','I will trample you','Break! Bleed! Die!','Horns... hunger...'],
-brood:['We are legion','Mother feeds on you','Many mouths, one hunger','The brood devours','Join the swarm'],
-wraith:['I see your fear','Your end is near','Whispers of death','No escape, warden','Cold... so cold'],
-knight:['For the Dark King!','Kneel, axe-warden','Steel and sin!','Hail the Rift!','Your oath is dust'],
-garg:['Stone never forgives','I watch... always','Fall, little warden','The night is mine','Crumble, warden'],
-lich:['Death is only a door','Rise, my minions!','Your bones will serve','Dust to dust','The grave awaits'],
-boss:['Bow to the abyss!','I devour realms','Your light dies here','Tremble, last warden!','Darkness has risen']};
+const QUIPS={imp:['Mortal, you are doomed','Your soul is forfeit','Sweet, sweet damnation','I taste your fear','Hell hungers, mortal','Worm! You are mine!','Sign the pact, fool'],
+hound:['Run, mortal, run','The pack hunts you','We scent your soul','Hell unleashes us','Flesh for the hunt','No prey escapes us','Your blood calls us'],
+behemoth:['Perish, insect!','Hell walks with me','Kneel, worm','I crush the living','The abyss stirs','Bow before the deep','Be ground to ash'],
+fiend:['Burn, mortal!','Embrace the flame','Hellfire consumes you','Scream in the fire','Ashes to ashes','The fire is hungry','Cursed be thy name'],
+bull:['Gored by hell','Bleed for the king','Trampled into ash','Your bones will break','Hell charges you','Horns of the damned','Blood! Blood! Blood!'],
+brood:['We are legion','Our hunger is endless','Many mouths, one curse','Join us in the dark','We multiply in pain','The swarm remembers','Devoured... all of you'],
+wraith:['Your death whispers','Cold hands await you','The grave knows you','I see your end','Fear feeds me','The veil is thin','You shall join us'],
+knight:['For the Dark King!','Kneel or perish','Hell demands blood','Your oath is ash','Damned be your axes','Serve or die, warden','The abyss commands'],
+garg:['I watch from the dark','Judgment falls, mortal','Stone remembers sin','Fall, mortal... fall','No light shall save you','Cursed to hunt you','Night eternal'],
+lich:['Death is a doorway','Rise, children of ash','Your bones are mine','Join the damned','The grave hungers','Your soul, my fuel','Eternity in torment'],
+boss:['Tremble, last warden','I am the abyss','Your light is doomed','All realms shall burn','Kneel before darkness','Hell crowns me king','Your end is written']};
 let QB=[],qcd=0;
 function pentagram(x,cx,cy,r,col){const P5=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5;P5.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}x.fillStyle=col;
  for(let i=0;i<5;i++){const A=P5[i],B=P5[(i+2)%5];for(let k=0;k<=8;k++){const u=k/8;x.fillRect(Math.round(A[0]+(B[0]-A[0])*u),Math.round(A[1]+(B[1]-A[1])*u),1,1)}}}
@@ -443,7 +443,7 @@ function spawn(k,x,y,mini){if(k=='guard'){spawn(7,x,y);const g2=E[E.length-1];g2
 function drop(x,y,k,v){D.push({x,y,k,v,age:0})}
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(40,220);F.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.2,.5),c})}}
 function hurt(e,d,c){if(e.shield>0){F.push({x:e.x,y:e.y-e.r,vx:0,vy:-40,l:.5,c:'#6fd6ff',txt:'IMMUNE'});return}if(e.dz>0)d*=1.6;e.hp-=d;e.flash=.1;sfx('hit',hk());F.push({x:e.x,y:e.y-e.r,vx:0,vy:-40,l:.5,c,txt:String(Math.round(d))})}
-function die(e){kills++;if(e.gm>0)drop(e.x,e.y,'xp',Math.round(e.gm*1.5));if(e.k=='hound'&&!e.mini){let h=0;for(const o of E)if(o.k=='hound'&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<320){o.howl=3.5;h++}if(h)say2(e,'AWOOO! Avenge me!')}sfx(e.boss?'bigdie':'die');burst(e.x,e.y,e.c,10);drop(e.x,e.y,'xp',e.boss?150+wave:Math.round((e.mini?3:6)+wave*.8*(e.mini?.3:1)));
+function die(e){kills++;if(e.gm>0)drop(e.x,e.y,'xp',Math.round(e.gm*1.5));if(e.k=='hound'&&!e.mini){let h=0;for(const o of E)if(o.k=='hound'&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<320){o.howl=3.5;h++}if(h)say2(e,'AWOOO! Blood for blood!')}sfx(e.boss?'bigdie':'die');burst(e.x,e.y,e.c,10);drop(e.x,e.y,'xp',e.boss?150+wave:Math.round((e.mini?3:6)+wave*.8*(e.mini?.3:1)));
  if(P.vamp)P.hp=Math.min(P.max,P.hp+P.vamp);
  const r=Math.random();if(!e.mini&&!DG&&Math.random()<(e.boss?1:e.elite?.07:.045))drop(e.x+rnd(-10,10),e.y+rnd(-10,10),'key');if(e.boss){drop(e.x+30,e.y,'chest');drop(e.x-30,e.y,'hp');S=[];Zn=[];B=[];burst(e.x,e.y,e.bc,60);shake=.5;msgL=['BOSS DEFEATED!'];msgT=2}
  else if(r<.018)drop(e.x,e.y,'hp');else if(r<.024)drop(e.x,e.y,'bomb');else if(r<.03)drop(e.x,e.y,'mag');else if(r<.036)drop(e.x,e.y,'rage');
@@ -498,10 +498,10 @@ function update(dt){t+=dt;qcd-=dt;for(const q of QB)q.l-=dt;QB=QB.filter(q=>q.l>
   if(MAP.mud.length&&MAP.mud.some(m=>Math.hypot(e.x-m.x,e.y-m.y)<m.r))s*=.75;
   if(!e.boss)wacky(e,dt,d,ux,uy);
   if(e.dz>0){e.dz-=dt;s=0}
-  if(e.shoot&&e.st<=0&&d<420){e.st=2.6;e.sc=(e.sc||0)+1;if(e.k=='fiend'&&e.sc%3==0){say2(e,'Burn!');for(const o of[-.35,0,.35]){const a=Math.atan2(uy,ux)+o;S.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:3,d:e.d*.6})}}else{S.push({x:e.x,y:e.y,vx:ux*180,vy:uy*180,l:3,d:e.d*.8});quip(e)}sfx('shoot')}
+  if(e.shoot&&e.st<=0&&d<420){e.st=2.6;e.sc=(e.sc||0)+1;if(e.k=='fiend'&&e.sc%3==0){say2(e,'Embrace the flame!');for(const o of[-.35,0,.35]){const a=Math.atan2(uy,ux)+o;S.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:3,d:e.d*.6})}}else{S.push({x:e.x,y:e.y,vx:ux*180,vy:uy*180,l:3,d:e.d*.8});quip(e)}sfx('shoot')}
   if(e.shoot&&d<220)s*=-.4;
   if(e.charge&&e.st<=0&&d<300&&!(e.dz>0)&&!(e.blk>0)){e.st=3;e.vx=ux*420;e.vy=uy*420;e.ch=1}
-  if(e.ch&&Math.hypot(e.vx,e.vy)<70){e.ch=0;if(e.k=='bull'){e.dz=1.5;say2(e,'The world... spins...')}}
+  if(e.ch&&Math.hypot(e.vx,e.vy)<70){e.ch=0;if(e.k=='bull'){e.dz=1.5;say2(e,'The abyss... spins...')}}
   if(e.boss&&e.keep){if(d<260)s=-e.s*.7;else if(d<340)s=0}
   e.x+=(ux*s+e.vx)*dt;e.y+=(uy*s+e.vy)*dt;e.vx*=Math.pow(.05,dt);e.vy*=Math.pow(.05,dt);
   if(!e.ghost)for(const w of MAP.str)if(w.t=='tower'){const ax=e.x-w.x,ay=e.y-w.y-6,q=Math.hypot(ax,ay),m=14+e.r*.7;if(q<m&&q>0){e.x=w.x+ax/q*m;e.y=w.y+6+ay/q*m}}
@@ -533,12 +533,12 @@ function update(dt){t+=dt;qcd-=dt;for(const q of QB)q.l-=dt;QB=QB.filter(q=>q.l>
  for(const f of F){f.x+=f.vx*dt;f.y+=f.vy*dt;f.l-=dt}F=F.filter(f=>f.l>0);
  if(state=='play'){if(pend){levelUp()}else if(!queue.length&&!E.length){D.forEach(o=>{if(o.k=='xp')o.pull=1});if(DG){dgClear();return}if(wave>=MAXW){win();return}next();checkStory()}}}
 function wacky(e,dt,d,ux,uy){const k=e.k;e.wt=(e.wt==null?rnd(2,5):e.wt)-dt;
- if(k=='imp'){e.s2=(e.s2||0)+dt;if(!e.boss&&(e.gz=(e.gz||0)-dt)<=0){e.gz=.3;for(const o of D)if(o.k=='xp'&&!o.pull&&Math.hypot(o.x-e.x,o.y-e.y)<26&&(e.gm||0)<5){o.got=1;e.gm=(e.gm||0)+o.v;if(!e.sq){e.sq=1;say2(e,'Your gems feed me!')}break}}}
- else if(k=='behemoth'){if(e.wt<=0&&d<260){e.wt=rnd(4,6);Zn.push({x:e.x,y:e.y,r:84,t:0,delay:.9,life:.25,dmg:e.d*.7,c:'#ff9a3a'});say2(e,'Be crushed!')}}
+ if(k=='imp'){e.s2=(e.s2||0)+dt;if(!e.boss&&(e.gz=(e.gz||0)-dt)<=0){e.gz=.3;for(const o of D)if(o.k=='xp'&&!o.pull&&Math.hypot(o.x-e.x,o.y-e.y)<26&&(e.gm||0)<5){o.got=1;e.gm=(e.gm||0)+o.v;if(!e.sq){e.sq=1;say2(e,'Mortal gems... mine!')}break}}}
+ else if(k=='behemoth'){if(e.wt<=0&&d<260){e.wt=rnd(4,6);Zn.push({x:e.x,y:e.y,r:84,t:0,delay:.9,life:.25,dmg:e.d*.7,c:'#ff9a3a'});say2(e,'Crushed beneath hell!')}}
  else if(k=='wraith'){if(e.wt<=0&&d>140){e.wt=rnd(3.5,5.5);const a=rnd(0,TAU);burst(e.x,e.y,'#b8a2f0',8);e.x=P.x+Math.cos(a)*130;e.y=P.y+Math.sin(a)*130;burst(e.x,e.y,'#b8a2f0',8);quip(e)}}
- else if(k=='garg'){if(e.blk>0){e.blk-=dt;e.vx=e.vy=0;if(e.blk<=0){e.st=0;say2(e,'Fall, little warden!')}}else if(e.wt<=0&&d<420){e.wt=rnd(5,7);e.blk=1.2;e.vx=e.vy=0;say2(e,'Stone... waits...')}}
- else if(k=='knight'){if(!e.nk&&e.hp<e.max*.5){e.nk=1;e.s*=1.6;e.d*=.8;say2(e,'Flesh needs no steel!')}}
- else if(k=='lich'){if(e.wt<=0&&E.length<110){e.wt=rnd(5,7);spawn(0,e.x+rnd(-20,20),e.y+rnd(-20,20),true);say2(e,'Rise, my minions!')}}
+ else if(k=='garg'){if(e.blk>0){e.blk-=dt;e.vx=e.vy=0;if(e.blk<=0){e.st=0;say2(e,'Fall, mortal... fall!')}}else if(e.wt<=0&&d<420){e.wt=rnd(5,7);e.blk=1.2;e.vx=e.vy=0;say2(e,'I sleep... I wake...')}}
+ else if(k=='knight'){if(!e.nk&&e.hp<e.max*.5){e.nk=1;e.s*=1.6;e.d*=.8;say2(e,'I shed this mortal steel')}}
+ else if(k=='lich'){if(e.wt<=0&&E.length<110){e.wt=rnd(5,7);spawn(0,e.x+rnd(-20,20),e.y+rnd(-20,20),true);say2(e,'Rise, children of ash!')}}
  else if(k=='hound'){if(e.howl>0){e.howl-=dt;e.s0=e.s0||e.s;e.s=e.s0*1.35;if(e.howl<=0)e.s=e.s0}}}
 function say(s){msgL=[s.toUpperCase()];msgT=1.6}
 function take(o){if(o.k=='tres'){treasure();return}
