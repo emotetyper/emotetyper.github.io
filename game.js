@@ -216,10 +216,12 @@ boss:['Bow to the abyss!','I devour realms','Your light dies here','Tremble, las
 let QB=[],qcd=0;
 function pentagram(x,cx,cy,r,col){const P5=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5;P5.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}x.fillStyle=col;
  for(let i=0;i<5;i++){const A=P5[i],B=P5[(i+2)%5];for(let k=0;k<=8;k++){const u=k/8;x.fillRect(Math.round(A[0]+(B[0]-A[0])*u),Math.round(A[1]+(B[1]-A[1])*u),1,1)}}}
-function zbake(s,boss){const cc=tbake(s,'#ff7a6a',7),n=Math.max(1,s.length),cw=cc.width/n,up=boss?5:3,pad=11,o=document.createElement('canvas');o.width=cc.width+pad*2;o.height=cc.height+up*2;const x=o.getContext('2d');
+function zbake(s,boss){const cc=tbake(s,'#f1e6d8',7),n=Math.max(1,s.length),cw=cc.width/n,up=boss?10:7,pad=13,o=document.createElement('canvas');o.width=cc.width+pad*2;o.height=cc.height+up*2;const x=o.getContext('2d');
  x.drawImage(cc,pad,up);
- for(let i=0;i<n;i++){if(s[i]==' ')continue;for(let j=0;j<(boss?3:2);j++)if(Math.random()<.65){const cx=Math.round(pad+i*cw+cw*.15+Math.random()*cw*.7),top=Math.random()<.5,y=top?Math.floor(Math.random()*up):cc.height+up+Math.floor(Math.random()*up);x.fillStyle=Math.random()<.5?'#ffd0c8':'#d3243a';x.fillRect(cx,y,1+Math.floor(Math.random()*2),1)}}
- const my=Math.round(o.height/2);pentagram(x,5,my,3.4,'#ff3a4a');pentagram(x,o.width-6,my,3.4,'#ff3a4a');return o}
+ const cols=['#f1e6d8','#d9d9d9','#d3243a','#ff5a5a'],R=Math.random;
+ for(let i=0;i<n;i++){if(s[i]==' ')continue;const cx0=pad+i*cw+cw*.5,m=(boss?4:3)+Math.floor(R()*3);for(let j=0;j<m;j++){const top=R()<.5,d=1+Math.floor(R()*(up-1)),y=top?up-d:cc.height+up+d-1,cx=Math.round(cx0+(R()-.5)*cw*1.1);x.fillStyle=cols[Math.floor(R()*cols.length)];const sh=Math.floor(R()*4);
+   if(sh==0)x.fillRect(cx,y,1,1);else if(sh==1)x.fillRect(cx-1,y,3,1);else if(sh==2)x.fillRect(cx,y,1,2);else{x.fillRect(cx-1,y,1,1);x.fillRect(cx,y+1,1,1);x.fillRect(cx+1,y,1,1)}}}
+ const my=Math.round(o.height/2);pentagram(x,6,my,4,'#ff3a4a');pentagram(x,o.width-7,my,4,'#ff3a4a');return o}
 function say2(e,txt){sfx('blip',e.r||12);QB.push({e,s:txt.toUpperCase(),l:2})}
 function quip(e){if(qcd>0||Math.random()>.55)return;const L=QUIPS[e.boss?'boss':e.k];if(!L)return;qcd=e.boss?1.2:1.6;sfx('blip',e.r||12);QB.push({e,s:L[Math.floor(Math.random()*L.length)].toUpperCase(),l:2})}
 // ---------- sound and music ----------
@@ -629,7 +631,7 @@ function drawHUD(){g.setTransform(DPR*HS,0,0,DPR*HS,0,0);g.imageSmoothingEnabled
  if(!coarse)ptext(P.cd>0?'DASH RECHARGING':'DASH READY',L,my-mr-14,7,P.cd>0?'#d6e6dc':'#ffbf3f');
  {let na=null,nd2=1e9;for(const a of MAP.art)if(!a.got){const dd=Math.hypot(a.x-P.x,a.y-P.y);if(dd<nd2){nd2=dd;na=a}}
  if(na){const dx=(na.x-P.x)/PIX,dy=(na.y-P.y)/PIX;if(Math.abs(dx)>HW/2-6||Math.abs(dy)>HH/2-6){const an=Math.atan2(dy,dx),c=Math.cos(an),sn=Math.sin(an),tt=Math.min((HW/2-9)/(Math.abs(c)||1e-6),(HH/2-9)/(Math.abs(sn)||1e-6)),px=HW/2+c*tt,py=HH/2+sn*tt;for(let i=0;i<3;i++){g.globalAlpha=1-i*.3;g.fillStyle='#ffd24a';g.fillRect(Math.round(px-c*i*3)-1,Math.round(py-sn*i*3)-1,3,3)}g.globalAlpha=1;ptext(Math.round(nd2/10)+'M',Math.round(px-c*13),Math.round(py-sn*13)-3,6,'#ffd24a','center')}}}
- for(const q of QB){const cc=q.z||(q.z=zbake(q.s,q.e.boss)),bw2=cc.width+6,bh=cc.height+2,jx=Math.floor(t*18)%9==0?1:0;let bx=Math.round(HW/2+(q.e.x-P.x)/PIX-bw2/2),by2=Math.round(HH/2+(q.e.y-P.y)/PIX-q.e.r/PIX-bh-8);bx=Math.max(3,Math.min(HW-bw2-3,bx));by2=Math.max(3,Math.min(HH-bh-3,by2));g.globalAlpha=q.l<.3?q.l/.3:1;g.fillStyle='#c0182d';g.fillRect(bx-1,by2-1,bw2+2,bh+2);g.fillStyle='#14080e';g.fillRect(bx,by2,bw2,bh);g.drawImage(cc,bx+3+jx,by2+1);g.fillStyle='#c0182d';g.fillRect(Math.round(HW/2+(q.e.x-P.x)/PIX)-1,by2+bh+1,3,3);g.globalAlpha=1}
+ for(const q of QB){if(!q.z||t>q.zt){q.z=zbake(q.s,q.e.boss);q.zt=t+.2}const cc=q.z,bw2=cc.width,bh=cc.height,jx=Math.floor(t*18)%9==0?1:0;let bx=Math.round(HW/2+(q.e.x-P.x)/PIX-bw2/2),by2=Math.round(HH/2+(q.e.y-P.y)/PIX-q.e.r/PIX-bh-2);bx=Math.max(3,Math.min(HW-bw2-3,bx));by2=Math.max(3,Math.min(HH-bh-3,by2));g.globalAlpha=q.l<.3?q.l/.3:1;g.drawImage(cc,bx+jx,by2);g.globalAlpha=1}
  if(msgT>0){let y=Math.round(HH*.3);const mc=Math.max(14,Math.floor(HW/7)-1);msgL.forEach((s,i)=>{for(const ln of wrapL(s,i?mc:Math.floor(mc*.8))){ptext(ln,HW/2,y,i?7:9,i?'#ffd9a0':'#fff','center');y+=i?12:15}})}
  if(stick){const sx=Math.round(stick.ox/HS),sy=Math.round(stick.oy/HS),dx=(stick.x-stick.ox)/HS,dy=(stick.y-stick.oy)/HS,k=Math.min(1,25/(Math.hypot(dx,dy)||1));g.globalAlpha=.35;uring(sx,sy,26,2,'#fff');udisc(sx+Math.round(dx*k),sy+Math.round(dy*k),10,'#fff');g.globalAlpha=1}
  if(mapFade>0){g.globalAlpha=Math.min(1,Math.ceil(mapFade/1.2*4)/4);g.fillStyle='#000';g.fillRect(0,0,HW+1,H/HS+1);g.globalAlpha=1}}
