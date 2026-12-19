@@ -152,15 +152,15 @@ function devilSpr(){return pxArt(46,54,pl({r:['#c4261e','#ec5a3c','#7a1010'],win
  A.ell(37,34,4,4,'r',0)}
  ,'20,5,5')}
 const BOSSES=[
- {name:'Grimlok, Crypt Warden',mech:['charge','slam'],spd:1.05},
- {name:'Vexara, Cinder Matron',mech:['spiral','pools','rain'],spd:.95,keep:1},
- {name:'Frostmaw the Unblinking',mech:['freeze','laser','orbit'],spd:.9,keep:1},
- {name:'Sandrax, Bone Queen',mech:['summon','wall','shield'],spd:.9},
- {name:'Moldreth the Bloated',mech:['pull','trail','homing'],spd:.8},
- {name:'Nyxor, Shadow Knight',mech:['blink','aim','dark'],spd:1.1},
- {name:'Pyrrhax the Molten',mech:['ring','quake','slam','charge'],spd:.95},
- {name:'Zhul-Ar, Void Prophet',mech:['curse','homing','pull','blink'],spd:.9,keep:1},
- {name:'Mordrake, the Hollow Stag',mech:['fury','charge','summon','aim'],spd:1},
+ {name:'Balan, King of Ashes',mech:['charge','slam'],spd:1.05},
+ {name:'Azazel, the Scapegoat',mech:['spiral','pools','rain'],spd:.95,keep:1},
+ {name:'Amduscias, the Unicorn Lord',mech:['freeze','laser','orbit'],spd:.9,keep:1},
+ {name:'Aguares, Duke of the Crocodile',mech:['summon','wall','shield'],spd:.9},
+ {name:'Asmodee, Prince of Lust',mech:['pull','trail','homing'],spd:.8},
+ {name:'Abigor, Grand Marshal',mech:['blink','aim','dark'],spd:1.1},
+ {name:'Moloch, the Furnace',mech:['ring','quake','slam','charge'],spd:.95},
+ {name:'Belial, the Lawless',mech:['curse','homing','pull','blink'],spd:.9,keep:1},
+ {name:'Beelzebub, Lord of Flies',mech:['fury','charge','summon','aim'],spd:1},
  {name:'THE DEVIL',mech:['aim','ring','pools','summon'],spd:.95,keep:1,dev:1}];
 function bossDef(n){n=Math.max(1,Math.min(10,n));if(BD[n])return BD[n];const B=BOSSES[n-1],dv=!!B.dev,a=dv?{spr:devilSpr(),acc:'#ff3a1a',col:'#c4261e'}:genBoss(n);
  return BD[n]={n,name:B.name,mech:B.mech.slice(),keep:!!B.keep,spd:B.spd,cds:1-.03*n,spr:a.spr,acc:a.acc,col:a.col,dev:dv}}
@@ -189,10 +189,11 @@ function setMap(m,bd){curMap=m;const b=bd||(m==9?BIOMES[12]:BIOMES[m%12]),cyc=bd
 const TR={fire:{n:'Fire Edge',c:'#ff7a2f'},frost:{n:'Frost Edge',c:'#6fd6ff'},great:{n:'Great Blade',c:'#b388ff'},storm:{n:'Storm Edge',c:'#fff25a'}};
 const TRK=Object.keys(TR);
 function wstat(){const e=P.edge,on=k=>e[k]>0?1:0,gt=on('great'),f=on('fire'),r=on('frost'),s=on('storm'),act=TRK.filter(on);return{dmg:12*(1+.6*gt+.2*f+.15*r+.2*s),len:52+16*gt+4*(f+r+s),spd:4.5*(1+.35*s+.05*f-.08*gt),c:act.length?TR[act.includes(P.last)?P.last:act[act.length-1]].c:'#cfd8dc'}}
+const SEEN={};
 const TYPES=[
- {n:'Imps',k:'imp',hp:20,s:70,d:8,r:13,c:'#d9433a'},{n:'Hellhounds',k:'hound',hp:18,s:135,d:7,r:11,c:'#e07a2a'},{n:'Behemoths',k:'behemoth',hp:90,s:52,d:18,r:22,c:'#8a4b3a'},
- {n:'Ember Fiends',k:'fiend',hp:38,s:65,d:10,r:14,c:'#9b4fd1',shoot:1},{n:'Minotaurs',k:'bull',hp:60,s:70,d:18,r:17,c:'#a63232',charge:1},{n:'Broodlings',k:'brood',hp:70,s:70,d:12,r:19,c:'#2f9f8f',split:1},
- {n:'Wraiths',k:'wraith',hp:55,s:95,d:14,r:14,c:'#7a62b0',ghost:1},{n:'Hell Knights',k:'knight',hp:160,s:68,d:22,r:18,c:'#7b8a98'},{n:'Gargoyles',k:'garg',hp:80,s:105,d:16,r:15,c:'#5d6f86',charge:1},{n:'Bone Warlocks',k:'lich',hp:100,s:60,d:14,r:16,c:'#e8e2d0',shoot:1}];
+ {n:'Abraxas',t:'Serpent-Legged Rooster',k:'imp',hp:20,s:70,d:8,r:13,c:'#d9433a'},{n:'Andras',t:'Rider of the Black Wolf',k:'hound',hp:18,s:135,d:7,r:11,c:'#e07a2a'},{n:'Behemoth',t:'Demon of Gluttony',k:'behemoth',hp:90,s:52,d:18,r:22,c:'#8a4b3a'},
+ {n:'Alastor',t:'The Executioner',k:'fiend',hp:38,s:65,d:10,r:14,c:'#9b4fd1',shoot:1},{n:'Alocer',t:'Lion-Faced Rider',k:'bull',hp:60,s:70,d:18,r:17,c:'#a63232',charge:1},{n:'Bael',t:'Three-Headed King',k:'brood',hp:70,s:70,d:12,r:19,c:'#2f9f8f',split:1},
+ {n:'Astaroth',t:'The Fallen Angel',k:'wraith',hp:55,s:95,d:14,r:14,c:'#7a62b0',ghost:1},{n:'Barbatos',t:'The Huntsman',k:'knight',hp:160,s:68,d:22,r:18,c:'#7b8a98'},{n:'Amon',t:'Owl-Headed Wolf',k:'garg',hp:80,s:105,d:16,r:15,c:'#5d6f86',charge:1},{n:'Adramelech',t:'Chancellor of Hell',k:'lich',hp:100,s:60,d:14,r:16,c:'#e8e2d0',shoot:1}];
 // ---------- story and relics ----------
 const ACTS=[
  {t:'ACT I: THE ASHEN GATE',p:['The sun died on the night the Rift tore open above Emberfall.','Demons poured out and carried the Sunstone away from the village shrine. Without it the winter will never end, and by spring nobody in Emberfall will be alive.','You are Brannoch, the last axe-warden. Follow the Rift down through ten realms. Every Warden carries a shard of the Sunstone. Take every shard back, and at the bottom, face the Devil who started it all.']},
@@ -364,55 +365,83 @@ function pxArt(w,h,pal,fn,ol){const G=Array.from({length:h},()=>new Array(w).fil
  for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){const m=G[Y][X];if(!m)continue;const r=pal[m];let k=0;if(r.length>1){if(at(X,Y-1)!==m)k=1;else if(at(X,Y+1)!==m||at(X+1,Y)!==m)k=2}x.fillStyle=r[k];x.fillRect(X+1,Y+1,1,1)}
  for(let Y=-1;Y<=h;Y++)for(let X=-1;X<=w;X++){if(at(X,Y))continue;let o=null;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const m=at(X+dx,Y+dy);if(m){o=m;break}}if(o){const r=pal[o];x.fillStyle=ol?'rgb('+ol+')':dk(r[r.length>2?2:0]);x.fillRect(X+1,Y+1,1,1)}}
  return c}
-const PXC={E:['#ffe14a'],P:['#2a0000'],W:['#ffffff'],K:['#220808'],bone:['#e8dcc0','#fff8e6','#a89a7a'],blk:['#2b1010','#4a2020','#1a0a0a'],o:['#ff9a2f','#ffd24a','#d9541f'],y:['#ffd24a']};
+const PXC={E:['#ffe14a'],P:['#2a0000'],W:['#ffffff'],K:['#220808'],bone:['#e8dcc0','#fff8e6','#a89a7a'],blk:['#2b1010','#4a2020','#1a0a0a'],o:['#ff9a2f','#ffd24a','#d9541f'],y:['#ffd24a'],gold:['#ffc94a'],cb:['#d62d2d','#ff6a5a','#8a1414'],oe:['#ff9a2f']};
 const pl=o=>Object.assign({},PXC,o);
 const PXE={
-imp:(ex,f,ol)=>pxArt(20,20,pl({r:['#d9433a','#f4725c','#8e2326'],w:['#7a1d1d','#a83030','#4a1010']}),A=>{
- A.poly([[13,10],[19,3+2*f],[19,9],[17,12],[14,13]],'w',1);A.line(14,16,17,14+f,'r');A.pt(18,13+f,'r');
- A.rect(6,17-f,3,2,'r');A.rect(11,16+f,3,2,'r');A.ell(10,11,6,6,'r');A.poly([[6,6],[3,0],[8,5]],'blk',1);
- A.rect(6,9,3,2,'E');A.rect(11,9,3,2,'E');A.pt(7+ex,10,'P');A.pt(12+ex,10,'P');A.rect(7,14,6,1,'K');A.pt(8,15,'W');A.pt(11,15,'W')},ol),
-hound:(ex,f,ol)=>pxArt(22,18,pl({f:['#6b3a24','#8f5535','#43210f'],t:['#b57a52','#d9a073','#7d4c2e']}),A=>{
- for(let i=0;i<5;i++){const x=4+i*3,g=3+((i+f)%2)*2;A.poly([[x,6],[x+1.5,6-g],[x+3,6]],i%2?'y':'o')}
- A.poly([[17,9],[21,6-f],[20,12]],'o');A.ell(10,11,8,4.5,'f');
- for(const[x,p]of[[4,0],[7,1],[13,1],[16,0]])A.rect(x,14,2,4-((p+f)%2),'f');
- A.ell(10,7,5,4,'f');A.poly([[6,4],[5,0],[9,3]],'blk',1);A.ell(10,9,3,2,'t');A.rect(9,8,2,1,'K');
- A.pt(7,6,'E');A.pt(12,6,'E');A.pt(6,5,'K');A.pt(13,5,'K');A.pt(9,11,'W');A.pt(11,11,'W')},ol),
+// Abraxas: rooster head, human torso, serpent legs
+imp:(ex,f,ol)=>pxArt(20,20,pl({fe:['#d8c8a0','#f2e8cc','#9a8a62'],cb:['#d62d2d','#ff6a5a','#8a1414'],sk:['#c9855a','#e6a77a','#8f5836'],sn:['#4a9a3a','#76c85a','#2a6020'],gold:['#ffc94a']}),A=>{
+ for(let y=14;y<20;y++){const xl=5+Math.round(Math.sin((y+f*2)*.95)*1.6);A.rect(xl,y,2,1,'sn');A.rect(18-xl,y,2,1,'sn')}
+ A.rect(3,19,2,1,'cb');A.rect(15,19,2,1,'cb');
+ A.ell(10,11,5,4.5,'sk');A.line(5,9,2,13+f,'sk',1,2);A.line(5,13,1,15,'gold');A.rect(8,13,4,1,'gold');
+ A.ell(10,5,4,4,'fe');A.rect(8,0,4,2,'cb');A.pt(10,0,'cb');A.pt(7,1,'cb');A.pt(12,1,'cb');
+ A.rect(7,4,2,2,'E',1);A.pt(7+ex,5,'P');A.pt(11+ex,5,'P');A.poly([[9,6],[10,9],[11,6]],'y');A.pt(10,9,'cb');A.pt(10,10,'cb')},ol),
+// Andras: owl-headed rider on a black wolf
+hound:(ex,f,ol)=>pxArt(22,18,pl({wf:['#33323c','#55535f','#1c1b22'],ow:['#9b8a6a','#c8b890','#5e5238'],cl:['#4a1f6a','#6e3a94','#2a1040'],sl:['#cfd8dc','#ffffff','#8a98a2']}),A=>{
+ A.poly([[1,9],[0,5+f],[4,9]],'wf');A.ell(9,12,7,3.5,'wf');
+ for(const[x,p]of[[4,0],[7,1],[12,1],[15,0]])A.rect(x,14,2,4-((p+f)%2),'wf');
+ A.ell(17,10,3.5,3,'wf');A.rect(19,11,3,2,'wf');A.poly([[15,8],[15,5],[18,8]],'wf');A.pt(18,9,'E');A.pt(21,13,'W');
+ A.poly([[6,9],[7,4],[12,4],[13,9]],'cl');A.ell(9.5,3,3.5,3,'ow');A.poly([[6,2],[6,0],[8,1]],'ow');A.poly([[13,2],[13,0],[11,1]],'ow');
+ A.rect(7,2,2,2,'E');A.rect(10,2,2,2,'E');A.pt(7+ex,3,'P');A.pt(10+ex,3,'P');A.pt(9,4,'gold');
+ A.line(13,7,17+f,0,'sl')},ol),
+// Behemoth: elephant head, gluttonous belly
 behemoth:(ex,f,ol)=>pxArt(32,28,pl({b:['#6e3a2c','#945044','#43201a'],h:['#8a4b3a','#b06650','#5a2a20']}),A=>{
  A.rect(8,23,6,5-f,'b');A.rect(18,23,6,4+f,'b');A.ell(4,15+f,3.5,6,'b');A.ell(27,16-f,3.5,6,'b');A.ell(4,21+f,3,3,'h');A.ell(27,22-f,3,3,'h');
- A.ell(16,16,10.5,8,'b');A.ell(16,19,6,4,'h');A.line(12,14,14,18,'o');A.line(20,13,18,17,'o');A.line(15,19,17,22,'o');
- A.ell(16,8,6.5,5.5,'h');A.line(10,5,6,4,'bone',1,2);A.line(6,4,5,0,'bone',1,2);
+ A.ell(16,17,11,8.5,'b');A.ell(16,20,7.5,5.5,'h');A.line(12,16,14,20,'o');A.line(20,15,18,19,'o');A.pt(16,19,'K');
+ A.ell(7,8,4,5.5,'h',1);A.ell(8,8,2,3.5,'b',1);A.ell(16,8,5.5,5,'h');
  A.rect(11,6,3,2,'o');A.rect(18,6,3,2,'o');A.pt(12+ex,7,'P');A.pt(19+ex,7,'P');A.line(10,5,14,6,'K');A.line(21,5,17,6,'K');
- A.rect(11,10,10,2,'K');for(let i=0;i<4;i++)A.pt(12+i*2,10,'W');A.poly([[11,10],[10,13],[13,10]],'bone',1)},ol),
-fiend:(ex,f,ol)=>pxArt(22,24,pl({p:['#7a3aa8','#a063d4','#4b2070'],g:['#9fffb0']}),A=>{
- A.poly([[6,15],[11,22+f],[16,15]],'o');A.poly([[8,15],[11,20+f],[14,15]],'y');A.ell(3,13+f,2,2,'p',1);A.ell(11,10,7,7,'p');
- A.poly([[5,5],[3,0],[8,4]],'bone',1);A.poly([[9,3],[10.5,0],[12,3]],'bone');
- A.rect(6,7,3,2,'g');A.rect(13,7,3,2,'g');A.pt(7+ex,8,'K');A.pt(14+ex,8,'K');A.ell(11,13,2.5,2,'K');A.ell(11,13,1.5,1,'o')},ol),
-bull:(ex,f,ol)=>pxArt(26,24,pl({r:['#a63232','#d05050','#6a1a1a'],s:['#c4685a','#e08a7a','#8a4036'],gold:['#ffc94a'],hf:['#2a1a1a']}),A=>{
- A.rect(8,20,4,4-f,'r');A.rect(14,20,4,3+f,'r');A.ell(4,15,3,5,'r',1);A.ell(13,15,9,7,'r');A.ell(13,8,6,6,'r');
- A.line(8,5,3,6,'bone',1,2);A.line(3,6,2,1,'bone',1,2);A.pt(1,0,'bone',1);A.ell(13,11,3.5,2.5,'s');A.pt(11,11,'K');A.pt(14,11,'K');A.pt(12,13,'gold');A.pt(13,13,'gold');
- A.rect(9,6,3,2,'W');A.rect(14,6,3,2,'W');A.pt(10+ex,7,'K');A.pt(15+ex,7,'K');A.line(8,5,12,7,'hf');A.line(17,5,13,7,'hf')},ol),
-brood:(ex,f,ol)=>pxArt(26,22,pl({s:['#2a8579','#40b5a4','#165a52'],l:['#35b3a2','#5fd6c4','#1f7a6e']}),A=>{
- const ry=6.5+f;A.ell(13,21-ry,10.5,ry,'s');A.ell(5,16,4,4,'l',1);A.ell(13,6,4,3,'l');A.poly([[9,3],[8,0],[11,3]],'blk',1);
- A.rect(8,9,4,3,'E');A.rect(14,9,4,3,'E');A.rect(9+ex,10,2,2,'P');A.rect(15+ex,10,2,2,'P');A.pt(4,15,'E',1);A.pt(13,5,'E');
- A.rect(9,16,8,1,'K');A.pt(10,17,'W');A.pt(15,17,'W')},ol),
-broodMini:(ex,f,ol)=>pxArt(14,12,pl({s:['#2a8579','#40b5a4','#165a52']}),A=>{
- A.ell(7,11-(3+f),6,3+f,'s');A.pt(4,2,'blk');A.pt(9,2,'blk');A.rect(4,6,2,2,'E');A.rect(8,6,2,2,'E');A.pt(5+ex,7,'P');A.pt(9+ex,7,'P')},ol),
-wraith:(ex,f,ol)=>pxArt(22,26,pl({v:['#4a3a6a','#6c5a96','#2c2142'],h:['#3a2d58','#54447c','#221a36'],vd:['#0a0614'],c:['#7ff9ff']}),A=>{
- A.ell(11,13,8,9,'v');for(let i=0;i<16;i++)A.rect(3+i,19,1,2+((i*5+f*3)%4)+(i%3==0?2:0),'v');
- A.ell(3,16-f,2,3,'h',1);A.ell(3,19-f,1.5,1.5,'bone',1);A.ell(11,8,6.5,6.5,'h');A.ell(11,9,4.5,4.5,'vd');A.poly([[6,4],[4,0],[8,3]],'bone',1);
- A.rect(8,8,2,1,'c');A.rect(12,8,2,1,'c')},ol),
-knight:(ex,f,ol)=>pxArt(26,28,pl({s:['#7b8a98','#a9b8c6','#4a5662'],d:['#566570','#7b8a98','#34404a'],r:['#8c1d1d','#b83030','#5a1010'],gold:['#ffbf3f'],sl:['#cfd8dc'],br:['#8d5a32']}),A=>{
- A.poly([[4,12],[22,12],[24,26],[2,26]],'r');A.rect(8,22,4,6-f,'s');A.rect(14,22,4,5+f,'s');A.ell(13,16,8,7,'s');A.rect(12,14,2,5,'gold');A.rect(10,16,6,1,'gold');
- A.ell(4,12,3.5,3,'d',1);A.rect(0,14,5,8,'d');A.rect(0,17,5,1,'gold');A.rect(24,6,2,12,'sl');A.rect(23,18,4,1,'gold');A.rect(24,19,2,3,'br');
- A.ell(13,8,6,6,'s');A.poly([[8,5],[4,0],[10,4]],'blk',1);A.rect(8,7,10,3,'K');A.rect(9,8,3,1,'o');A.rect(14,8,3,1,'o')},ol),
-garg:(ex,f,ol)=>pxArt(28,24,pl({g:['#5d6f86','#8497b0','#3a4658'],w:['#3d4b5e','#5a6c82','#26303e'],red:['#ff4a3a']}),A=>{
- A.poly([[16,12],[27,2+f*4],[27,9+f*3],[24,11],[22,15],[17,16]],'w',1);A.line(14,17,17,22,'g');A.pt(18,22,'g');A.ell(14,14,5.5,7,'g');A.rect(9,19,3,3+f,'g',1);
- A.ell(14,6,4.5,4.5,'g');A.poly([[10,4],[8,0],[12,3]],'blk',1);A.rect(11,5,2,1,'red',1);A.rect(12,8,4,1,'K');A.pt(12,9,'W');A.pt(15,9,'W')},ol),
-lich:(ex,f,ol)=>pxArt(22,28,pl({r:['#3a2552','#583a78','#20122e'],oe:['#ff9a2f']}),A=>{
- A.poly([[5,12],[17,12],[21,27],[1,27]],'r');A.rect(10,13,2,8,'bone');for(const y of[14,16,18])A.rect(8,y,6,1,'bone');
- A.line(6,13,3,19,'r',1,2);A.line(15,13,18,19,'r',1,2);A.ell(3,20+f,1.5,1.5,'bone',1);
- A.poly([[5,4],[6.5,1+f],[8,4]],'o',1);A.poly([[9,4],[11,0],[13,4]],'y');A.ell(11,8,5,5,'bone');A.rect(8,12,6,2,'bone');A.pt(9,13,'K');A.pt(11,13,'K');A.pt(12,13,'K');
- A.rect(7,7,3,3,'K');A.rect(12,7,3,3,'K');A.pt(8+ex,8,'oe');A.pt(13+ex,8,'oe');A.pt(10,10,'K');A.pt(11,10,'K')},ol)};
+ A.rect(14,10,4,5,'h');A.rect(14,15+f,4,1,'h');A.line(11,11,8,16,'bone',1,2);A.line(8,16,9,17,'bone',1)},ol),
+// Alastor: red-hooded executioner with torch
+fiend:(ex,f,ol)=>pxArt(22,24,pl({p:['#8a1f2a','#c0404a','#4e0e16'],sk:['#3a2a3a','#5a465a','#20141f'],iron:['#9aa7b3','#cfd8dc','#66737f'],br:['#8d5a32','#b07a48','#5a3818']}),A=>{
+ A.poly([[5,10],[17,10],[20,23],[2,23]],'p');A.rect(9,19,4,5,'p');A.rect(5,13,12,1,'iron');
+ A.ell(11,6,5.5,5.5,'p');A.ell(11,8,3.5,3.5,'sk');A.poly([[7,2],[11,-1],[15,2]],'p');
+ A.rect(8,7,2,2,'E');A.rect(12,7,2,2,'E');A.pt(8+ex,8,'P');A.pt(12+ex,8,'P');A.rect(10,10,2,1,'W');
+ A.line(5,11,3,15,'p',1,2);A.line(17,11,19,8,'p',1,2);A.line(19,8,19,3,'br');A.poly([[17,3],[19,-1-f],[21,3],[19,5]],'o');A.poly([[18,3],[19,1],[20,3]],'y');
+ A.line(3,15,2,21+f,'iron')},ol),
+// Alocer: lion-faced rider on a horse
+bull:(ex,f,ol)=>pxArt(26,24,pl({hr:['#6a4630','#8f6444','#43281a'],ln:['#d9a050','#f2c47a','#8a6024'],mn:['#a8481f','#cf6a30','#6a2a10'],cl:['#7a1f1f','#a83030','#4a1010'],sl:['#cfd8dc','#ffffff','#8a98a2']}),A=>{
+ A.rect(5,17,3,7-f,'hr');A.rect(10,17,3,6+f,'hr');A.rect(16,17,3,7-f,'hr');A.rect(20,17,3,6+f,'hr');
+ A.ell(13,16,9,4.5,'hr');A.poly([[3,13],[0,17+f],[4,18]],'blk');
+ A.poly([[19,14],[22,10],[25,13],[25,18],[22,18]],'hr');A.pt(24,15,'K');A.pt(23,12,'E');A.poly([[21,10],[22,7],[23,10]],'hr');
+ A.poly([[7,15],[10,8],[16,8],[19,15]],'cl');A.ell(12,5,5.5,5.5,'mn');A.ell(12,6,3.5,3.5,'ln');
+ A.poly([[8,3],[8,0],[10,2]],'ln',1);A.rect(9,5,2,2,'E');A.rect(13,5,2,2,'E');A.pt(9+ex,6,'P');A.pt(13+ex,6,'P');A.rect(11,8,2,1,'K');A.pt(11,9,'W');
+ A.line(17,10,23,1+f,'sl');A.pt(23,0,'sl')},ol),
+// Bael: three heads (cat, crowned man, toad), spider legs
+brood:(ex,f,ol)=>pxArt(26,22,pl({bd:['#5a4a6e','#7e6a98','#362a46'],sk:['#d9a07a','#f2c4a0','#9a6a4a'],ct:['#b08a5a','#d9b080','#6e5030'],tg:['#5a9a3a','#82c85a','#2e6020'],gold:['#ffc94a']}),A=>{
+ for(const[x1,y1,x2,y2]of[[9,14,3,17],[9,15,1,19],[10,16,4,21],[11,17,8,21]]){const k=(f&&x1!=11)?1:0;A.line(x1,y1,x2,y2+k,'blk',1)}
+ A.ell(13,14,5,4,'bd');
+ A.ell(5,9,3.5,3,'ct');A.poly([[2,7],[2,3],[5,6]],'ct');A.poly([[8,6],[9,3],[9,7]],'ct');A.rect(3,8,2,2,'E');A.rect(6,8,2,2,'E');A.pt(3+ex,9,'P');A.pt(6+ex,9,'P');A.pt(5,11,'W');
+ A.ell(20,9,4,3,'tg');A.ell(18,6,1.8,1.8,'tg');A.ell(23,6,1.8,1.8,'tg');A.pt(18,6,'E');A.pt(23,6,'E');A.rect(17,10,7,1,'K');A.pt(19,11,'cb');
+ A.ell(13,6,3.5,3.5,'sk');A.rect(10,2,7,2,'gold');A.pt(10,1,'gold');A.pt(13,0,'gold');A.pt(16,1,'gold');A.rect(11,6,2,1,'E');A.rect(14,6,2,1,'E');A.pt(11+ex,6,'P');A.pt(14+ex,6,'P');A.rect(12,9,3,1,'K')},ol),
+broodMini:(ex,f,ol)=>pxArt(14,12,pl({tg:['#5a9a3a','#82c85a','#2e6020'],ct:['#b08a5a','#d9b080','#6e5030']}),A=>{
+ A.line(3,7,0,10+f,'blk');A.line(10,7,13,10+f,'blk');A.line(4,8,2,11,'blk');A.line(9,8,11,11,'blk');
+ A.ell(7,7,4.5,3,'tg');A.poly([[3,5],[3,2],[5,4]],'ct');A.poly([[11,5],[11,2],[9,4]],'ct');A.rect(4,5,2,2,'E');A.rect(8,5,2,2,'E');A.pt(5+ex,6,'P');A.pt(9+ex,6,'P')},ol),
+// Astaroth: winged fallen angel with a viper
+wraith:(ex,f,ol)=>pxArt(22,26,pl({v:['#5a4a82','#7c6aae','#352a52'],wg:['#8f7fb8','#b6a8d8','#5a4c82'],pk:['#c9bfe0','#ece6f8','#8a7eaa'],sn:['#4a9a3a','#76c85a','#2a6020'],gold:['#ffc94a'],c:['#7ff9ff']}),A=>{
+ A.poly([[7,9],[0,0+f*2],[0,10],[2,17],[7,16]],'wg',1);A.line(7,9,1,4+f*2,'pk',1);A.line(7,11,2,10,'pk',1);
+ A.ell(11,14,6.5,8,'v');for(let i=0;i<14;i++)A.rect(4+i,19,1,2+((i*5+f*3)%4)+(i%3==0?2:0),'v');
+ A.rect(10,11,2,7,'pk');A.line(5,12,3,17,'v',1,2);A.line(17,12,19,16,'v',1,2);A.line(19,16,19,21+f,'sn');A.pt(20,22+f,'sn');A.pt(19,22+f,'E');
+ A.ell(11,7,4.5,4.5,'pk');A.rect(7,2,8,1,'gold');for(const x of[7,9,11,13])A.pt(x,1,'gold');A.pt(10,0,'gold');
+ A.rect(8,7,2,1,'c');A.rect(12,7,2,1,'c');A.pt(10,10,'K');A.pt(11,10,'K')},ol),
+// Barbatos: huntsman with feathered hat, horn and spear
+knight:(ex,f,ol)=>pxArt(26,28,pl({gr:['#3f7a3a','#62a458','#244a20'],lt:['#8d5a32','#b07a48','#5a3818'],sk:['#e0a87a','#f6c9a0','#a87050'],ht:['#2f5a30','#4a8248','#1a3a1a'],sl:['#cfd8dc','#ffffff','#8a98a2'],gold:['#ffbf3f']}),A=>{
+ A.poly([[6,12],[20,12],[24,27],[2,27]],'gr');A.rect(8,22,4,6-f,'lt');A.rect(14,22,4,5+f,'lt');A.ell(13,17,7,6,'gr');A.rect(7,19,12,1,'lt');A.rect(12,19,2,2,'gold');
+ A.ell(5,15,3,4,'gr');A.line(2,19,3,25,'lt');A.poly([[2,19],[0,21],[1,24],[4,24],[5,21]],'bone');A.line(1,21,4,21,'gold');
+ A.line(21,12,24,15,'gr',1,2);A.rect(23,0,1,27,'lt');A.poly([[22,3],[23.5,-1],[25,3]],'sl');
+ A.ell(13,9,4.5,4.5,'sk');A.ell(13,11.5,3.5,2,'lt');A.ell(13,6,9,2,'ht');A.poly([[8,5],[13,-1],[18,5]],'ht');A.line(17,2,23,-1,'E');A.pt(23,0,'cb');
+ A.rect(10,8,2,1,'E');A.rect(14,8,2,1,'E');A.pt(10+ex,9,'P');A.pt(14+ex,9,'P')},ol),
+// Amon: owl-headed wolf with a serpent tail
+garg:(ex,f,ol)=>pxArt(28,24,pl({wf:['#6e5a4a','#977f68','#443426'],ow:['#c9b88a','#ede0b4','#7e6e48'],sn:['#4a9a3a','#76c85a','#2a6020']}),A=>{
+ A.ell(13,15,7,5.5,'wf');for(const[x,p]of[[6,0],[9,1],[16,1],[19,0]])A.rect(x,18,3,6-((p+f)%2),'wf');A.pt(7,23,'bone');A.pt(18,23,'bone');
+ A.line(19,17,24,14,'sn',0,2);A.line(24,14,25,9+f,'sn',0,2);A.poly([[24,8+f],[27,9+f],[25,11+f]],'sn');A.pt(26,9+f,'E');
+ A.ell(13,7,7,6,'ow');A.ell(13,8,5,4.5,'wf');A.poly([[7,4],[5,0],[10,3]],'wf',1);
+ A.ell(10,7,2.5,2.5,'ow');A.ell(16,7,2.5,2.5,'ow');A.rect(9,6,2,2,'E');A.rect(15,6,2,2,'E');A.pt(9+ex,7,'P');A.pt(15+ex,7,'P');
+ A.poly([[12,8],[13,10],[14,8]],'y');A.rect(11,11,5,2,'K');A.pt(11,12,'W');A.pt(15,12,'W');A.pt(13,13,'o');A.pt(13,14+f,'o')},ol),
+// Adramelech: half-mule, half-peacock chancellor of hell
+lich:(ex,f,ol)=>pxArt(22,28,pl({fn:['#1f8a9c','#3fc0d0','#0f4a58'],r:['#3a2552','#583a78','#20122e'],mu:['#7a5a42','#a07c5c','#4a3424'],gold:['#ffc94a']}),A=>{
+ for(let i=-3;i<=3;i++){const a=i*.42,tx=11+Math.sin(a)*(10+(f&&i%2?1:0)),ty=15-Math.cos(a)*(11+(f&&i%2?1:0));A.line(11,17,tx,ty,'fn',0,2);A.pt(tx,ty,'gold');A.pt(tx+1,ty,'E')}
+ A.poly([[5,13],[17,13],[20,27],[2,27]],'r');A.rect(10,14,2,10,'gold');A.line(6,14,3,20,'r',1,2);A.line(15,14,18,20,'r',1,2);A.ell(3,21+f,1.5,1.5,'gold',1);
+ A.ell(11,8,4,4.5,'mu');A.poly([[6,6],[4,0],[8,4]],'mu',1);A.ell(11,11,2.8,2.2,'mu');A.rect(9,11,1,1,'K');A.rect(12,11,1,1,'K');
+ A.rect(8,6,2,2,'oe');A.rect(12,6,2,2,'oe');A.pt(9+ex,7,'K');A.pt(13+ex,7,'K');A.rect(9,2,4,1,'gold');A.pt(11,1,'gold')},ol)};
 function heroSpr(rage,f,dir){const P1=rage?{tun:['#d94a4a','#f27a7a','#8e2020']}:{tun:['#3d7bd9','#6aa1f0','#244f94']};
  return pxArt(20,22,pl(Object.assign({boot:['#5a3a22','#7a5232','#3a2414'],belt:['#7a4a22','#a8703c','#4a2a10'],gold:['#ffc94a'],fur:['#a8703c','#c99058','#6e4520'],skin:['#f2c29b','#ffddb8','#c4906a'],beard:['#c0652b','#e08a45','#8a4318'],iron:['#9aa7b3','#cfd8dc','#66737f'],ey:[rage?'#ffe14a':'#1a1020']},P1)),A=>{
  if(dir==2){ // side view, faces right
@@ -457,7 +486,7 @@ function next(){wave++;const m=Math.floor((wave-1)/10),newMap=m!==curMap;if(newM
  const n=Math.min(8+wave*4,80);for(let i=0;i<n;i++)queue.push(Math.random()<.65?newest:Math.floor(Math.random()*seen));
  if(boss)queue.unshift('boss');spawnT=1;
  msgL=[];if(newMap){if(wave>1)msgL.push('SUNSTONE SHARD '+m+'/10 RECOVERED');msgL.push('MAP '+(m+1)+': '+MAP.n);msgL.push('EMBER: '+EMBER[Math.min(4,Math.floor(m/2))][(m*7+3)%5]);if(P.keys>=KEYN)ensurePortal();if(MAP.portal&&MAP.portal.on)msgL.push('A RIFT PORTAL IS OPEN: FOLLOW THE PINK ARROW');if(m%2==0&&m<=8)storyQ=m/2;else if(m==9)storyQ=5}
- if(boss){const d=bossDef(bi);msgL.push((bi==10?'FINAL BOSS: ':'BOSS '+bi+': ')+d.name);msgL.push(d.mech.map(k=>MN[k]).join(' / '))}else msgL.push('WAVE '+wave+': '+(elite?'ELITE ':'')+TYPES[newest].n);
+ if(boss){const d=bossDef(bi);msgL.push((bi==10?'FINAL BOSS: ':'BOSS '+bi+': ')+d.name);msgL.push(d.mech.map(k=>MN[k]).join(' / '))}else{msgL.push('WAVE '+wave+': '+(elite?'ELITE ':'')+TYPES[newest].n.toUpperCase());if(!SEEN[TYPES[newest].k]){SEEN[TYPES[newest].k]=1;msgL.push(TYPES[newest].t)}}
  msgL=msgL.map(s=>s.toUpperCase());msgT=newMap?5.5:boss?3.4:2.5;sfx(boss?'boss':newMap?'map':'wave');
  if(wave>1){P.hp=Math.min(P.max,P.hp+40);if(wave%2==0)drop(P.x+90,P.y,'w',TRK[((wave-2)/2)%TRK.length])}}
 function spawn(k,x,y,mini){if(k=='guard'){spawn(7,x,y);const g2=E[E.length-1];g2.hp*=2.5;g2.max=g2.hp;g2.r*=1.35;g2.d*=1.1;g2.guard=1;return}const boss=k=='boss',bi=Math.floor(wave/10),def=boss?bossDef(bi):null,b=boss?{k:'boss',hp:470*(1+.05*bi),s:62*def.spd,d:20,r:46,c:def.col}:TYPES[k];
