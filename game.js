@@ -672,8 +672,10 @@ function drawFloor(cx,cy){const TS=8*PIX,hw=W/Z/2+TS,hh=H/Z/2+TS,i0=Math.floor((
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*TS,y=j*TS,d=Math.hypot(x+TS/2,y+TS/2);if(d>=R+TS*2)continue;
   if(d<R-TS){const r=h2(i+MAP.m*97,j),v=r<.7?0:r<.9?1:r<.97?2:3;g.drawImage(MAP.tiles[v],x,y,TS,TS);const q=h2(i*3+11,j*7+5);if(q<.04){const dc=MAP.decor[Math.floor(q/.04*4)%4];g.drawImage(dc,x+snap((TS-dc.width*PIX)/2),y+snap((TS-dc.height*PIX)/2),dc.width*PIX,dc.height*PIX)}}
   else g.drawImage(MAP.wall[(i+j)&1],x,y,TS,TS)}}
+const FL=new WeakMap();
+function flipSpr(c){let o=FL.get(c);if(!o){o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(c,0,0);FL.set(c,o)}return o}
 function drawEnemy(e){const a=Math.atan2(P.y-e.y,P.x-e.x),cx=Math.cos(a),ex=cx<-.35?-1:cx>.35?1:0,fr=Math.floor((t+e.ph)*6)%2;
- const spr=e.boss?bossDef(e.bi).spr:enemySpr(e,ex,fr),bob=e.boss?Math.round(Math.sin(t*3))*PIX:0,w=spr.width*PIX,h=spr.height*PIX,x=snap(e.x-w/2),y=snap(e.y-h/2)+bob;
+ let spr=e.boss?bossDef(e.bi).spr:enemySpr(e,ex,fr);if((e.k=='hound'||e.k=='bull')&&!e.boss&&cx<0)spr=flipSpr(spr);const bob=e.boss?Math.round(Math.sin(t*3))*PIX:0,w=spr.width*PIX,h=spr.height*PIX,x=snap(e.x-w/2),y=snap(e.y-h/2)+bob;
  g.fillStyle='rgba(0,0,0,.28)';g.fillRect(snap(e.x)-Math.round(e.r*.8/PIX)*PIX,snap(e.y+h/2)-PIX*2,Math.round(e.r*1.6/PIX)*PIX,PIX*2);
  g.globalAlpha=e.ghost?.65:(e.blk>0?.25:1);g.drawImage(spr,x,y,w,h);
  if(e.flash>0){g.globalAlpha=.8;g.drawImage(sil(spr,'#fff'),x,y,w,h)}else if(e.slow>0){g.globalAlpha=.5;g.drawImage(sil(spr,'#6fd6ff'),x,y,w,h)}
