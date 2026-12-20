@@ -322,8 +322,8 @@ function zbake(s,boss){const cc=tbake(s,'#f1e6d8',7),n=Math.max(1,s.length),cw=c
  for(let i=0;i<n;i++){if(s[i]==' ')continue;const cx0=pad+i*cw+cw*.5,m=(boss?4:3)+Math.floor(R()*3);for(let j=0;j<m;j++){const top=R()<.5,d=1+Math.floor(R()*(up-1)),y=top?up-d:cc.height+up+d-1,cx=Math.round(cx0+(R()-.5)*cw*1.1);x.fillStyle=cols[Math.floor(R()*cols.length)];const sh=Math.floor(R()*4);
    if(sh==0)x.fillRect(cx,y,1,1);else if(sh==1)x.fillRect(cx-1,y,3,1);else if(sh==2)x.fillRect(cx,y,1,2);else{x.fillRect(cx-1,y,1,1);x.fillRect(cx,y+1,1,1);x.fillRect(cx+1,y,1,1)}}}
  const my=Math.round(o.height/2);pentagram(x,6,my,4,'#ff3a4a');pentagram(x,o.width-7,my,4,'#ff3a4a');return o}
-function say2(e,txt){sfx('blip',e.r||12);QB.push({e,s:txt.toUpperCase(),l:2})}
-function quip(e){if(qcd>0||Math.random()>.55)return;const L=QUIPS[e.dev?'devil':e.boss?'boss':e.k];if(!L)return;qcd=e.boss?1.2:1.6;sfx('blip',e.r||12);QB.push({e,s:L[Math.floor(Math.random()*L.length)].toUpperCase(),l:2})}
+function say2(e,txt){if(!e.boss&&(e.tot||QB.some(q=>!q.e.boss)))return;sfx('blip',e.r||12);QB.push({e,s:txt.toUpperCase(),l:2})}
+function quip(e){if(qcd>0||Math.random()>(e.boss?.5:.2)||(!e.boss&&QB.length))return;const L=QUIPS[e.dev?'devil':e.boss?'boss':e.k];if(!L)return;qcd=e.boss?5:9;sfx('blip',e.r||12);QB.push({e,s:L[Math.floor(Math.random()*L.length)].toUpperCase(),l:2})}
 // ---------- sound and music ----------
 const AU={mv:1,c:null,on:true,step:0,next:0,gc:0};
 try{AU.on=localStorage.getItem('whirlaxe-mute')!='1';const v=parseFloat(localStorage.getItem('whirlaxe-mv'));if(v>=0&&v<=1)AU.mv=v}catch(e){}
